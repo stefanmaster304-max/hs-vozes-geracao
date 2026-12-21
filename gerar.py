@@ -27,9 +27,12 @@ model = VoxCPM.from_pretrained("VoxCPM2", load_denoiser=False,
 sr = model.tts_model.sample_rate
 print("sr", sr, flush=True)
 meta = {}
+ONLY = os.environ.get("ONLY", "")
 for (voz, var), seed0 in SEEDS.items():
     ref = f"referencias/v2-{voz}-{var}-referencia.wav"
     for frase, texto in FRASES.items():
+        if ONLY and ONLY not in f"v2-{voz}-{var}-{frase}":
+            continue
         seed = seed0 + (0 if frase == "frase1" else 1000) + OFFSET
         torch.manual_seed(seed)
         t0 = time.time()
