@@ -1,0 +1,30 @@
+name: Gerar vozes v2 VoxCPM2
+on:
+  workflow_dispatch:
+    inputs:
+      seed_offset:
+        description: "Offset de seed para regerar"
+        default: "0"
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias CPU
+        run: |
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install voxcpm==2.0.3 soundfile huggingface_hub
+      - name: Baixar VoxCPM2
+        run: python -c "from huggingface_hub import snapshot_download; snapshot_download('openbmb/VoxCPM2', local_dir='VoxCPM2')"
+      - name: Gerar 12 clipes
+        env:
+          SEED_OFFSET: ${{ inputs.seed_offset }}
+        run: python gerar.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vozes-v2
+          path: saida/
