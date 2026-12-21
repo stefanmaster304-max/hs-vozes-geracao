@@ -1,0 +1,36 @@
+name: Gerar vozes v3 firmes
+on:
+  workflow_dispatch:
+    inputs:
+      seed_offset:
+        description: "Offset de seed para regerar"
+        default: "0"
+      only:
+        description: "Filtro de clipe pt-BR (ex.: garota23-b-frase2)"
+        default: ""
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias CPU
+        run: |
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install voxcpm==2.0.3 qwen-tts soundfile huggingface_hub
+      - name: Baixar modelos
+        run: |
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('openbmb/VoxCPM2', local_dir='VoxCPM2')"
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign', local_dir='Qwen3-TTS-12Hz-1.7B-VoiceDesign')"
+      - name: Gerar referencias + 12 clipes
+        env:
+          SEED_OFFSET: ${{ inputs.seed_offset }}
+          ONLY: ${{ inputs.only }}
+        run: python gerar-v3.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vozes-v3
+          path: saida/
