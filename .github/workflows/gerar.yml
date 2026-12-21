@@ -5,6 +5,9 @@ on:
       seed_offset:
         description: "Offset de seed para regerar"
         default: "0"
+      only:
+        description: "Filtro de clipe (ex.: garota23-b-frase2)"
+        default: ""
 jobs:
   gerar:
     runs-on: ubuntu-latest
@@ -23,6 +26,7 @@ jobs:
       - name: Gerar 12 clipes
         env:
           SEED_OFFSET: ${{ inputs.seed_offset }}
+          ONLY: ${{ inputs.only }}
         run: python gerar.py
       - uses: actions/upload-artifact@v4
         with:
