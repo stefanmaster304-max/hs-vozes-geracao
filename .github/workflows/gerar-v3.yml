@@ -8,6 +8,9 @@ on:
       only:
         description: "Filtro de clipe pt-BR (ex.: garota23-b-frase2)"
         default: ""
+      only_voice:
+        description: "So esta voz (ex.: ana)"
+        default: ""
 jobs:
   gerar:
     runs-on: ubuntu-latest
@@ -29,6 +32,7 @@ jobs:
         env:
           SEED_OFFSET: ${{ inputs.seed_offset }}
           ONLY: ${{ inputs.only }}
+          ONLY_VOICE: ${{ inputs.only_voice }}
         run: python gerar-v3.py
       - uses: actions/upload-artifact@v4
         with:
