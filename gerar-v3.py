@@ -50,10 +50,29 @@ VOZES = {
                       "in full voice, never breathy or whispery. Cheerful and friendly, a mature young adult man "
                       "with a solid resonant timbre, medium pitch, not deep, and a lively assured pace."),
     },
+    # Ana-inspirada: identidade propria, desenho por texto apenas (sem clone
+    # de voz preset; nenhum audio de referencia da TTS da Ana)
+    "ana": {
+        "a": (20261254, "A woman in her mid twenties with a warm, welcoming and feminine voice, "
+                        "firm and well-projected. Confident and present, she speaks with clear articulation "
+                        "and chest resonance, in full voice, never breathy or whispery. Friendly and reassuring, "
+                        "a mature young adult woman with a solid resonant timbre, medium pitch and a steady "
+                        "assured pace, with a welcoming smile in her voice."),
+        "b": (777044, "A woman in her mid twenties with a warm, welcoming and feminine voice, "
+                      "firm and well-projected. Cheerful and confident, she speaks with crisp articulation "
+                      "and strong chest resonance, in full voice, never breathy or whispery. Friendly and "
+                      "reassuring, a mature young adult woman with a solid resonant timbre, medium pitch "
+                      "and a lively assured pace, with a welcoming smile in her voice."),
+    },
 }
 SEEDS_VOX = {("garota20", "a"): 20261261, ("garota20", "b"): 777051,
              ("garota23", "a"): 20261262, ("garota23", "b"): 777052,
-             ("garoto", "a"): 20261263, ("garoto", "b"): 777053}
+             ("garoto", "a"): 20261263, ("garoto", "b"): 777053,
+             ("ana", "a"): 20261264, ("ana", "b"): 777054}
+ONLY_VOICE = os.environ.get("ONLY_VOICE", "")
+if ONLY_VOICE:
+    VOZES = {k: v for k, v in VOZES.items() if k == ONLY_VOICE}
+    SEEDS_VOX = {k: v for k, v in SEEDS_VOX.items() if k[0] == ONLY_VOICE}
 OFFSET = int(os.environ.get("SEED_OFFSET", "0"))
 ONLY = os.environ.get("ONLY", "")
 os.makedirs("saida", exist_ok=True)
