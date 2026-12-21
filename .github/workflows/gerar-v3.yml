@@ -23,7 +23,8 @@ jobs:
       - name: Instalar dependencias CPU
         run: |
           pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
-          pip install voxcpm==2.0.3 qwen-tts soundfile huggingface_hub
+          pip install voxcpm==2.0.3 soundfile "huggingface_hub>=0.30"
+          pip install "qwen-tts==0.1.1"
       - name: Baixar modelos
         run: |
           python -c "from huggingface_hub import snapshot_download; snapshot_download('openbmb/VoxCPM2', local_dir='VoxCPM2')"
