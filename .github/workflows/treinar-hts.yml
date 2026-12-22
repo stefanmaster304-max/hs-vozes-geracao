@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
       - name: Preparar ambiente (paths /home/hatch iguais ao local)
         run: |
-          pip install -q numpy scipy tqdm pyworld
+          pip install -q setuptools numpy scipy tqdm pyworld
           sudo mkdir -p /home/hatch/workspace
           sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
           sudo chown -R runner /home/hatch
@@ -86,7 +86,7 @@ jobs:
           python-version: "3.12"
       - name: Preparar ambiente
         run: |
-          pip install -q numpy scipy tqdm pyworld
+          pip install -q setuptools numpy scipy tqdm pyworld
           sudo mkdir -p /home/hatch/workspace
           sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
           sudo chown -R runner /home/hatch
@@ -143,7 +143,7 @@ jobs:
           python-version: "3.12"
       - name: Preparar ambiente
         run: |
-          pip install -q numpy scipy tqdm pyworld
+          pip install -q setuptools numpy scipy tqdm pyworld
           sudo mkdir -p /home/hatch/workspace
           sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
           sudo chown -R runner /home/hatch
