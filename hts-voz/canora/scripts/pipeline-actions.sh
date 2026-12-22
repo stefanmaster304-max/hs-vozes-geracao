@@ -21,6 +21,16 @@ stage() {
   if "$@"; then echo "[$(date -Is)] DONE $name $(( $(date +%s) - t0 ))s" | tee -a $LOG; touch "$ETAPAS/$name.done"
   else echo "[$(date -Is)] FAIL $name rc=$?" | tee -a $LOG; exit 1; fi
 }
+# Files uploaded via the Contents API lose the executable bit (run
+# 51113361612 died at configure: PermissionError './configure'). Restore it
+# wherever the training tree already exists; configure_fn does it again.
+chmod +x $BASE/treino/configure $BASE/treino/config.status \
+  $BASE/treino/data/scripts/* 2>/dev/null || true
+configure_fn() { chmod +x ./configure ./config.status data/scripts/* 2>/dev/null; \
+  echo y | $PY $VBU configure && \
+  sed -i 's/^\$ENGIN = 1;/\$ENGIN = 0;/' scripts/Config.pm && \
+  grep -n 'useGV\|ENGIN =' scripts/Config.pm; }
+scp_fn() { (cd data && make scp list); }
 if [ "$PHASE" = "1" ]; then
   stage preparar $PY $SCRIPTS/preparar.py $VOICE
   cd treino
@@ -35,14 +45,16 @@ if [ "$PHASE" = "1" ]; then
   stage cmp $PY $SCRIPTS/compor-cmp.py $PWD
   stage label $PY $VBU label
   stage make-questions $PY $VBU make-questions
-  configure_fn() { echo y | $PY $VBU configure && \
-    sed -i 's/^\$ENGIN = 1;/\$ENGIN = 0;/' scripts/Config.pm && \
-    grep -n 'useGV\|ENGIN =' scripts/Config.pm; }
   stage configure configure_fn
-  scp_fn() { (cd data && make scp list); }
   stage scp scp_fn
 else
   cd treino
+  # Resuming a checkpoint taken before configure (estado-*-3 of run
+  # 51113361612): configure/scp must still run before make voice, otherwise
+  # the copied piloto Makefile/Config.pm point at piloto/treino paths.
+  # stage() skips each one if its .done marker is already present.
+  stage configure configure_fn
+  stage scp scp_fn
 fi
 # Training with internal cap so the checkpoint upload always runs.
 if [ -f "$ETAPAS/training.done" ]; then
@@ -57,7 +69,7 @@ else
   else echo "training failed rc=$rc"; tail -50 log 2>/dev/null; exit 1; fi
 fi
 cd $BASE
-if [ -f "$ETAPAS/training.done" ] && [ ! -f "$ETAPAS/export.done" ]; then
+if [ -f "$ETAPAS/training.done" ] && [ ! -f "$ETAPAS/exportar.done" ]; then
   cd treino
   stage exportar $PY $VBU export-voice
   cd $BASE
