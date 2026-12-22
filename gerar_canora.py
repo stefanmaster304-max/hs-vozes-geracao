@@ -104,7 +104,11 @@ def main():
             "cer": "", "texto": r["texto"],
         }
         if asr is not None:
-            segs, _ = asr.transcribe(str(out / nome), language="pt",
+            # array 16k direto (evita decode via PyAV, incompativel aqui)
+            n16 = int(len(audio) * 16000 / SR)
+            audio16 = np.interp(np.linspace(0, len(audio) - 1, n16),
+                                np.arange(len(audio)), audio).astype(np.float32)
+            segs, _ = asr.transcribe(audio16, language="pt",
                                      beam_size=1, vad_filter=False)
             hyp = " ".join(s.text for s in segs)
             m["cer"] = round(cer(r["texto"], hyp), 4)
