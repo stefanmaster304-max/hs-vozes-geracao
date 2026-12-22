@@ -25,10 +25,10 @@ VOZES = {
                         "Confident and present, she speaks with strong clear articulation and chest resonance, "
                         "in full voice, never breathy or whispery. Warm and friendly, a mature young adult woman "
                         "with a solid resonant timbre, medium pitch and a steady assured pace."),
-        "b": (777041, "A woman in her early twenties with a firm, bright and well-projected voice. "
+        "b": (777041, "A woman in her early twenties with a firm, solid and well-projected voice. "
                       "Energetic and confident, she speaks with crisp articulation and strong chest resonance, "
                       "in full voice, never breathy or whispery. Cheerful and friendly, a mature young adult woman "
-                      "with a solid resonant timbre, medium pitch and a lively assured pace."),
+                      "with a solid resonant timbre, medium-low pitch and a steady assured pace."),
     },
     "garota23": {
         "a": (20261252, "A woman in her mid twenties with a firm, warm and resonant voice. "
@@ -44,7 +44,7 @@ VOZES = {
         "a": (20261253, "A man in his early twenties with a firm, clear and well-projected voice. "
                         "Confident and present, he speaks with strong clear articulation and chest resonance, "
                         "in full voice, never breathy or whispery. Warm and friendly, a mature young adult man "
-                        "with a solid resonant timbre, medium pitch, not deep, and a steady assured pace."),
+                        "with a solid resonant timbre, medium-high pitch, youthful and not deep, and a steady assured pace."),
         "b": (777043, "A man in his early twenties with a firm, resonant and well-projected voice. "
                       "Energetic and confident, he speaks with crisp articulation and strong chest resonance, "
                       "in full voice, never breathy or whispery. Cheerful and friendly, a mature young adult man "
