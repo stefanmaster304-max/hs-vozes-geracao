@@ -1,0 +1,41 @@
+name: Gerar corpus Canora (Beatriz/Rafael)
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: "Voz (beatriz ou rafael)"
+        default: "beatriz"
+      shards:
+        description: "Shards JSON, ex.: [0] piloto, [0,1,2] varios"
+        default: "[0]"
+      validate:
+        description: "Validar com ASR (true/false)"
+        default: "true"
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar espeak-ng e dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng
+          pip install kokoro soundfile huggingface_hub faster-whisper
+      - name: Gerar shard
+        run: |
+          VAL=""
+          if [ "${{ inputs.validate }}" = "true" ]; then VAL="--validate"; fi
+          python gerar_canora.py --voice "${{ inputs.voice }}" \
+            --shard "${{ matrix.shard }}" --shard-size 500 $VAL
+      - uses: actions/upload-artifact@v4
+        with:
+          name: canora-${{ inputs.voice }}-shard${{ matrix.shard }}
+          path: saida/
+          retention-days: 30
