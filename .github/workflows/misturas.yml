@@ -1,0 +1,23 @@
+name: Misturas de vozes Kokoro/Canora
+on:
+  workflow_dispatch:
+jobs:
+  misturar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar espeak-ng e dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng
+          pip install kokoro soundfile huggingface_hub faster-whisper scipy
+      - name: Gerar misturas
+        run: python gerar_misturas.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: misturas-vozes
+          path: misturas/
+          retention-days: 30
