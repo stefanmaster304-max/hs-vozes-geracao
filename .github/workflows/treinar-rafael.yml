@@ -1,0 +1,184 @@
+name: Treinar Rafael HTS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  treino1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - voice: rafael
+            run_id: "50950098035"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente (paths /home/hatch iguais ao local)
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          ls hts-voz/toolchain/bin | head
+          /home/hatch/workspace/hts-voz/toolchain/bin/HHEd 2>&1 | head -2 || true
+          /home/hatch/workspace/hts-voz/venv/bin/python -c "import numpy, scipy, pyworld; print('deps ok')"
+      - name: Baixar corpus selecionado (artefatos da geracao Canora)
+        uses: actions/download-artifact@v4
+        with:
+          pattern: canora-${{ matrix.voice }}-shard*
+          run-id: ${{ matrix.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: corpus-dl
+      - name: Montar wav-src e treinar (fase 1)
+        run: |
+          python hts-voz/canora/scripts/montar-wav-src.py ${{ matrix.voice }} corpus-dl
+          bash hts-voz/canora/scripts/pipeline-actions.sh ${{ matrix.voice }} 1 240
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/wav-src' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/htk' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/raw' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/wav' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/mgc' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/bap' \
+            hts-voz/canora/${{ matrix.voice }}
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-${{ matrix.voice }}-1
+          path: estado.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles(format('hts-voz/canora/{0}/DONE', matrix.voice)) != ''
+        with:
+          name: voz-${{ matrix.voice }}
+          path: |
+            hts-voz/canora/${{ matrix.voice }}/voz-exportada
+            hts-voz/canora/${{ matrix.voice }}/alinhamento-stats.json
+            hts-voz/canora/${{ matrix.voice }}/pipeline.log
+          retention-days: 30
+  treino2:
+    needs: treino1
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [rafael]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-${{ matrix.voice }}-1
+          path: estado-dl
+      - name: Restaurar e treinar (fase 2)
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          bash hts-voz/canora/scripts/pipeline-actions.sh ${{ matrix.voice }} 2 300
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/wav-src' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/htk' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/raw' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/wav' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/mgc' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/bap' \
+            hts-voz/canora/${{ matrix.voice }}
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-${{ matrix.voice }}-2
+          path: estado.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles(format('hts-voz/canora/{0}/DONE', matrix.voice)) != ''
+        with:
+          name: voz-${{ matrix.voice }}
+          path: |
+            hts-voz/canora/${{ matrix.voice }}/voz-exportada
+            hts-voz/canora/${{ matrix.voice }}/alinhamento-stats.json
+            hts-voz/canora/${{ matrix.voice }}/pipeline.log
+          retention-days: 30
+  treino3:
+    needs: treino2
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [rafael]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-${{ matrix.voice }}-2
+          path: estado-dl
+      - name: Restaurar e treinar (fase 3)
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          bash hts-voz/canora/scripts/pipeline-actions.sh ${{ matrix.voice }} 3 300
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/wav-src' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/htk' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/raw' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/wav' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/mgc' \
+            --exclude='hts-voz/canora/${{ matrix.voice }}/treino/data/bap' \
+            hts-voz/canora/${{ matrix.voice }}
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-${{ matrix.voice }}-3
+          path: estado.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles(format('hts-voz/canora/{0}/DONE', matrix.voice)) != ''
+        with:
+          name: voz-${{ matrix.voice }}
+          path: |
+            hts-voz/canora/${{ matrix.voice }}/voz-exportada
+            hts-voz/canora/${{ matrix.voice }}/alinhamento-stats.json
+            hts-voz/canora/${{ matrix.voice }}/pipeline.log
+          retention-days: 30
