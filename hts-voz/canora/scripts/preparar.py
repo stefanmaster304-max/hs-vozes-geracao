@@ -22,10 +22,10 @@ shutil.copy(os.path.join(PILOT,"data","bpf.txt"),os.path.join(TREINO,"data","bpf
 cfg=json.load(open(os.path.join(PILOT,"training.cfg")))
 cfg.update({"text":os.path.join(BASE,"text.ssml"),"test":os.path.join(BASE,"test.ssml"),
  "wavedir":os.path.join(BASE,"wav-src"),"outdir":os.path.join(BASE,"voz-exportada"),
- "use_gv":False,"volume":-24,"speaker":voice,
- "gender":"female" if voice=="beatriz" else "male",
- "lower_f0":150 if voice=="beatriz" else 70,
- "upper_f0":400 if voice=="beatriz" else 250})
+ "use_gv":False,"volume":-20 if voice=="luna" else -24,"speaker":voice,
+ "gender":"female" if voice in ("beatriz","luna") else "male",
+ "lower_f0":130 if voice=="luna" else 150 if voice=="beatriz" else 70,
+ "upper_f0":420 if voice=="luna" else 400 if voice=="beatriz" else 250})
 json.dump(cfg,open(os.path.join(TREINO,"training.cfg"),"w"),indent=2,sort_keys=True)
 mapping={}
 for i,r in enumerate(rows,1):
