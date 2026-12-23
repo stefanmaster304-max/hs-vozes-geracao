@@ -1,0 +1,184 @@
+name: Treinar Beatriz 4h HTS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  treino1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          curl -sL -o hts-voz/toolchain.tar.gz https://raw.githubusercontent.com/stefanmaster304-max/hs-vozes-geracao-publica/main/hts-voz/toolchain.tar.gz
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          test -x hts-voz/toolchain/festival/examples/text2utt && echo festival-ok
+      - name: Baixar corpus shards 0-3
+        uses: actions/download-artifact@v4
+        with:
+          pattern: canora-beatriz-shard*
+          run-id: "50950092618"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: corpus-dl
+      - name: Baixar corpus shards 4-7
+        uses: actions/download-artifact@v4
+        with:
+          pattern: canora-beatriz-shard*
+          run-id: "51307037685"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: corpus-dl2
+      - name: Montar wav-src e treinar (fase 1)
+        run: |
+          mkdir -p corpus-all && cp -r corpus-dl/* corpus-dl2/* corpus-all/ 2>/dev/null || true
+          python hts-voz/canora/scripts/montar-wav-src.py beatriz corpus-all
+          bash hts-voz/canora/scripts/pipeline-actions.sh beatriz 1 240
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/beatriz/wav-src' \
+            --exclude='hts-voz/canora/beatriz/treino/htk' \
+            --exclude='hts-voz/canora/beatriz/treino/data/raw' \
+            --exclude='hts-voz/canora/beatriz/treino/data/wav' \
+            --exclude='hts-voz/canora/beatriz/treino/data/mgc' \
+            --exclude='hts-voz/canora/beatriz/treino/data/bap' \
+            hts-voz/canora/beatriz
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-beatriz4h-1
+          path: estado.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/beatriz/DONE') != ''
+        with:
+          name: voz-beatriz4h
+          path: |
+            hts-voz/canora/beatriz/voz-exportada
+            hts-voz/canora/beatriz/alinhamento-stats.json
+            hts-voz/canora/beatriz/pipeline.log
+          retention-days: 30
+          overwrite: true
+  treino2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: treino1
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          curl -sL -o hts-voz/toolchain.tar.gz https://raw.githubusercontent.com/stefanmaster304-max/hs-vozes-geracao-publica/main/hts-voz/toolchain.tar.gz
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          test -x hts-voz/toolchain/festival/examples/text2utt && echo festival-ok
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-beatriz4h-1
+          path: estado-dl
+      - name: Restaurar e treinar (fase 2)
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          bash hts-voz/canora/scripts/pipeline-actions.sh beatriz 2 300
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/beatriz/wav-src' \
+            --exclude='hts-voz/canora/beatriz/treino/htk' \
+            --exclude='hts-voz/canora/beatriz/treino/data/raw' \
+            --exclude='hts-voz/canora/beatriz/treino/data/wav' \
+            --exclude='hts-voz/canora/beatriz/treino/data/mgc' \
+            --exclude='hts-voz/canora/beatriz/treino/data/bap' \
+            hts-voz/canora/beatriz
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-beatriz4h-2
+          path: estado.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/beatriz/DONE') != ''
+        with:
+          name: voz-beatriz4h
+          path: |
+            hts-voz/canora/beatriz/voz-exportada
+            hts-voz/canora/beatriz/alinhamento-stats.json
+            hts-voz/canora/beatriz/pipeline.log
+          retention-days: 30
+          overwrite: true
+  treino3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: treino2
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          curl -sL -o hts-voz/toolchain.tar.gz https://raw.githubusercontent.com/stefanmaster304-max/hs-vozes-geracao-publica/main/hts-voz/toolchain.tar.gz
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          test -x hts-voz/toolchain/festival/examples/text2utt && echo festival-ok
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-beatriz4h-2
+          path: estado-dl
+      - name: Restaurar e treinar (fase 3)
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          bash hts-voz/canora/scripts/pipeline-actions.sh beatriz 3 300
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/beatriz/wav-src' \
+            --exclude='hts-voz/canora/beatriz/treino/htk' \
+            --exclude='hts-voz/canora/beatriz/treino/data/raw' \
+            --exclude='hts-voz/canora/beatriz/treino/data/wav' \
+            --exclude='hts-voz/canora/beatriz/treino/data/mgc' \
+            --exclude='hts-voz/canora/beatriz/treino/data/bap' \
+            hts-voz/canora/beatriz
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-beatriz4h-3
+          path: estado.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/beatriz/DONE') != ''
+        with:
+          name: voz-beatriz4h
+          path: |
+            hts-voz/canora/beatriz/voz-exportada
+            hts-voz/canora/beatriz/alinhamento-stats.json
+            hts-voz/canora/beatriz/pipeline.log
+          retention-days: 30
+          overwrite: true
