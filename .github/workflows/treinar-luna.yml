@@ -1,0 +1,232 @@
+name: Treinar Luna completão HTS (6,5 h LuaNovaDataset)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  treino1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld huggingface_hub pyarrow
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          curl -sL -o hts-voz/toolchain.tar.gz https://raw.githubusercontent.com/stefanmaster304-max/hs-vozes-geracao-publica/main/hts-voz/toolchain.tar.gz
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          test -x hts-voz/toolchain/festival/examples/text2utt && echo festival-ok
+      - name: Baixar LuaNovaDataset e treinar (fase 1)
+        run: |
+          python hts-voz/canora/scripts/baixar-luna.py
+          bash hts-voz/canora/scripts/pipeline-actions.sh luna 1 90
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/luna/wav-src' \
+            --exclude='hts-voz/canora/luna/treino/htk' \
+            --exclude='hts-voz/canora/luna/treino/data/raw' \
+            --exclude='hts-voz/canora/luna/treino/data/wav' \
+            --exclude='hts-voz/canora/luna/treino/data/mgc' \
+            --exclude='hts-voz/canora/luna/treino/data/bap' \
+            hts-voz/canora/luna
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-luna-1
+          path: estado.tar.gz
+          retention-days: 14
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/luna/DONE') != ''
+        with:
+          name: voz-luna-completao
+          path: |
+            hts-voz/canora/luna/voz-exportada
+            hts-voz/canora/luna/alinhamento-stats.json
+            hts-voz/canora/luna/pipeline.log
+          retention-days: 30
+          overwrite: true
+  treino2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: treino1
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld huggingface_hub pyarrow
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          curl -sL -o hts-voz/toolchain.tar.gz https://raw.githubusercontent.com/stefanmaster304-max/hs-vozes-geracao-publica/main/hts-voz/toolchain.tar.gz
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          test -x hts-voz/toolchain/festival/examples/text2utt && echo festival-ok
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-luna-1
+          path: estado-dl
+      - name: Restaurar e treinar (fase 2)
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          ls hts-voz/canora/luna/etapas/
+          bash hts-voz/canora/scripts/pipeline-actions.sh luna 2 300
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/luna/wav-src' \
+            --exclude='hts-voz/canora/luna/treino/htk' \
+            --exclude='hts-voz/canora/luna/treino/data/raw' \
+            --exclude='hts-voz/canora/luna/treino/data/wav' \
+            --exclude='hts-voz/canora/luna/treino/data/mgc' \
+            --exclude='hts-voz/canora/luna/treino/data/bap' \
+            hts-voz/canora/luna
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-luna-2
+          path: estado.tar.gz
+          retention-days: 14
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/luna/DONE') != ''
+        with:
+          name: voz-luna-completao
+          path: |
+            hts-voz/canora/luna/voz-exportada
+            hts-voz/canora/luna/alinhamento-stats.json
+            hts-voz/canora/luna/pipeline.log
+          retention-days: 30
+          overwrite: true
+  treino3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: treino2
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld huggingface_hub pyarrow
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          curl -sL -o hts-voz/toolchain.tar.gz https://raw.githubusercontent.com/stefanmaster304-max/hs-vozes-geracao-publica/main/hts-voz/toolchain.tar.gz
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          test -x hts-voz/toolchain/festival/examples/text2utt && echo festival-ok
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-luna-2
+          path: estado-dl
+      - name: Restaurar e treinar (fase 3)
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          ls hts-voz/canora/luna/etapas/
+          bash hts-voz/canora/scripts/pipeline-actions.sh luna 3 300
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/luna/wav-src' \
+            --exclude='hts-voz/canora/luna/treino/htk' \
+            --exclude='hts-voz/canora/luna/treino/data/raw' \
+            --exclude='hts-voz/canora/luna/treino/data/wav' \
+            --exclude='hts-voz/canora/luna/treino/data/mgc' \
+            --exclude='hts-voz/canora/luna/treino/data/bap' \
+            hts-voz/canora/luna
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-luna-3
+          path: estado.tar.gz
+          retention-days: 14
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/luna/DONE') != ''
+        with:
+          name: voz-luna-completao
+          path: |
+            hts-voz/canora/luna/voz-exportada
+            hts-voz/canora/luna/alinhamento-stats.json
+            hts-voz/canora/luna/pipeline.log
+          retention-days: 30
+          overwrite: true
+  treino4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: treino3
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld huggingface_hub pyarrow
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          curl -sL -o hts-voz/toolchain.tar.gz https://raw.githubusercontent.com/stefanmaster304-max/hs-vozes-geracao-publica/main/hts-voz/toolchain.tar.gz
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          test -x hts-voz/toolchain/festival/examples/text2utt && echo festival-ok
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-luna-3
+          path: estado-dl
+      - name: Restaurar e treinar (fase 4)
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          ls hts-voz/canora/luna/etapas/
+          bash hts-voz/canora/scripts/pipeline-actions.sh luna 4 300
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/luna/wav-src' \
+            --exclude='hts-voz/canora/luna/treino/htk' \
+            --exclude='hts-voz/canora/luna/treino/data/raw' \
+            --exclude='hts-voz/canora/luna/treino/data/wav' \
+            --exclude='hts-voz/canora/luna/treino/data/mgc' \
+            --exclude='hts-voz/canora/luna/treino/data/bap' \
+            hts-voz/canora/luna
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-luna-4
+          path: estado.tar.gz
+          retention-days: 14
+          overwrite: true
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/luna/DONE') != ''
+        with:
+          name: voz-luna-completao
+          path: |
+            hts-voz/canora/luna/voz-exportada
+            hts-voz/canora/luna/alinhamento-stats.json
+            hts-voz/canora/luna/pipeline.log
+          retention-days: 30
+          overwrite: true
