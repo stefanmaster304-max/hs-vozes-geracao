@@ -1,0 +1,153 @@
+name: Treinar Santa HTS
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  fase1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          test -x hts-voz/toolchain/festival/examples/text2utt && echo festival-ok
+      - name: Corpus Santa
+        uses: actions/download-artifact@v4
+        with:
+          pattern: canora-santa-shard*
+          run-id: "51314678644"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: corpus-dl
+      - name: Corpus Santa extra
+        uses: actions/download-artifact@v4
+        with:
+          pattern: canora-santa-shard*
+          run-id: "51319762557"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: corpus-dl2
+      - name: Montar e treinar fase 1
+        run: |
+          mkdir -p corpus-all && cp -r corpus-dl/* corpus-dl2/* corpus-all/
+          python hts-voz/canora/scripts/montar-wav-src.py santa corpus-all
+          bash hts-voz/canora/scripts/pipeline-actions.sh santa 1 240
+      - name: Checkpoint
+        if: always()
+        run: |
+          tar -czf estado.tar.gz --exclude='hts-voz/canora/santa/wav-src' --exclude='hts-voz/canora/santa/treino/htk' --exclude='hts-voz/canora/santa/treino/data/raw' --exclude='hts-voz/canora/santa/treino/data/wav' --exclude='hts-voz/canora/santa/treino/data/mgc' --exclude='hts-voz/canora/santa/treino/data/bap' hts-voz/canora/santa
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-santa-1
+          path: estado.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/santa/DONE') != ''
+        with:
+          name: voz-santa
+          path: |
+            hts-voz/canora/santa/voz-exportada
+            hts-voz/canora/santa/pipeline.log
+          retention-days: 30
+          overwrite: true
+  fase2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: fase1
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-santa-1
+          path: estado-dl
+      - name: Treinar fase 2
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          bash hts-voz/canora/scripts/pipeline-actions.sh santa 2 300
+      - name: Checkpoint
+        if: always()
+        run: |
+          tar -czf estado.tar.gz --exclude='hts-voz/canora/santa/wav-src' --exclude='hts-voz/canora/santa/treino/htk' --exclude='hts-voz/canora/santa/treino/data/raw' --exclude='hts-voz/canora/santa/treino/data/wav' --exclude='hts-voz/canora/santa/treino/data/mgc' --exclude='hts-voz/canora/santa/treino/data/bap' hts-voz/canora/santa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-santa-2
+          path: estado.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/santa/DONE') != ''
+        with:
+          name: voz-santa
+          path: |
+            hts-voz/canora/santa/voz-exportada
+            hts-voz/canora/santa/pipeline.log
+          retention-days: 30
+          overwrite: true
+  fase3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    needs: fase2
+    if: always()
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+      - uses: actions/download-artifact@v4
+        with:
+          name: estado-santa-2
+          path: estado-dl
+      - name: Treinar fase 3
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          bash hts-voz/canora/scripts/pipeline-actions.sh santa 3 300
+      - name: Checkpoint
+        if: always()
+        run: |
+          tar -czf estado.tar.gz --exclude='hts-voz/canora/santa/wav-src' --exclude='hts-voz/canora/santa/treino/htk' --exclude='hts-voz/canora/santa/treino/data/raw' --exclude='hts-voz/canora/santa/treino/data/wav' --exclude='hts-voz/canora/santa/treino/data/mgc' --exclude='hts-voz/canora/santa/treino/data/bap' hts-voz/canora/santa
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-santa-3
+          path: estado.tar.gz
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/santa/DONE') != ''
+        with:
+          name: voz-santa
+          path: |
+            hts-voz/canora/santa/voz-exportada
+            hts-voz/canora/santa/pipeline.log
+          retention-days: 30
+          overwrite: true
