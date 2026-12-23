@@ -1,0 +1,42 @@
+name: Gerar corpus Santa e misturas novas
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "santa ou misturas"
+        default: "santa"
+      shards:
+        description: "Shards JSON"
+        default: "[0,1,2,3]"
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(inputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng
+          pip install kokoro soundfile huggingface_hub faster-whisper
+      - name: Gerar
+        run: |
+          if [ "${{ inputs.modo }}" = "misturas" ]; then
+            python gerar_santa.py --misturas
+          else
+            python gerar_santa.py --shard "${{ matrix.shard }}" --shard-size 500 --validate
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.modo == 'misturas' && 'misturas-novas' || format('canora-santa-shard{0}', matrix.shard) }}
+          path: |
+            saida/
+            misturas-novas/
+          retention-days: 30
+          if-no-files-found: ignore
