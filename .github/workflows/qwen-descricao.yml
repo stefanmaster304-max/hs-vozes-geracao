@@ -15,8 +15,9 @@ jobs:
       - name: Instalar dependencias
         run: |
           pip install -U pip
-          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
           pip install -U qwen-tts soundfile
+          pip install --force-reinstall torchaudio --index-url https://download.pytorch.org/whl/cpu
       - name: Gerar amostras
         run: python gerar_qwen.py
       - uses: actions/upload-artifact@v4
