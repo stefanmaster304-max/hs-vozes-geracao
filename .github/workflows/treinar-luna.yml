@@ -16,6 +16,8 @@ jobs:
       - name: Preparar ambiente
         run: |
           pip install -q 'setuptools<81' numpy scipy tqdm pyworld huggingface_hub pyarrow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
           sudo mkdir -p /home/hatch/workspace
           sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
           sudo chown -R runner /home/hatch
@@ -69,6 +71,8 @@ jobs:
       - name: Preparar ambiente
         run: |
           pip install -q 'setuptools<81' numpy scipy tqdm pyworld huggingface_hub pyarrow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
           sudo mkdir -p /home/hatch/workspace
           sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
           sudo chown -R runner /home/hatch
@@ -127,6 +131,8 @@ jobs:
       - name: Preparar ambiente
         run: |
           pip install -q 'setuptools<81' numpy scipy tqdm pyworld huggingface_hub pyarrow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
           sudo mkdir -p /home/hatch/workspace
           sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
           sudo chown -R runner /home/hatch
@@ -185,6 +191,8 @@ jobs:
       - name: Preparar ambiente
         run: |
           pip install -q 'setuptools<81' numpy scipy tqdm pyworld huggingface_hub pyarrow
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ffmpeg -version | head -1
           sudo mkdir -p /home/hatch/workspace
           sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
           sudo chown -R runner /home/hatch
