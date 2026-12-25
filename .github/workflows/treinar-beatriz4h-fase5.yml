@@ -1,0 +1,64 @@
+name: Treinar Beatriz 4h HTS fase 5
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  treino5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Preparar ambiente
+        run: |
+          pip install -q 'setuptools<81' numpy scipy tqdm pyworld
+          sudo mkdir -p /home/hatch/workspace
+          sudo ln -sfn "$GITHUB_WORKSPACE/hts-voz" /home/hatch/workspace/hts-voz
+          sudo chown -R runner /home/hatch
+          ln -sfn "$pythonLocation" hts-voz/venv
+          curl -sL -o hts-voz/toolchain.tar.gz https://raw.githubusercontent.com/stefanmaster304-max/hs-vozes-geracao-publica/main/hts-voz/toolchain.tar.gz
+          tar -xzf hts-voz/toolchain.tar.gz -C hts-voz/
+          test -x hts-voz/toolchain/festival/examples/text2utt && echo festival-ok
+      - name: Baixar checkpoint estado-beatriz4h-4
+        uses: actions/download-artifact@v4
+        with:
+          name: estado-beatriz4h-4
+          run-id: "51550014041"
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: estado-dl
+      - name: Restaurar e treinar (fase 5)
+        run: |
+          tar -xzf estado-dl/estado.tar.gz
+          bash hts-voz/canora/scripts/pipeline-actions.sh beatriz 5 300
+      - name: Checkpoint estado
+        if: always()
+        run: |
+          tar -czf estado.tar.gz \
+            --exclude='hts-voz/canora/beatriz/wav-src' \
+            --exclude='hts-voz/canora/beatriz/treino/htk' \
+            --exclude='hts-voz/canora/beatriz/treino/data/raw' \
+            --exclude='hts-voz/canora/beatriz/treino/data/wav' \
+            --exclude='hts-voz/canora/beatriz/treino/data/mgc' \
+            --exclude='hts-voz/canora/beatriz/treino/data/bap' \
+            hts-voz/canora/beatriz
+          ls -lh estado.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: estado-beatriz4h-5
+          path: estado.tar.gz
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('hts-voz/canora/beatriz/DONE') != ''
+        with:
+          name: voz-beatriz4h
+          path: |
+            hts-voz/canora/beatriz/voz-exportada
+            hts-voz/canora/beatriz/alinhamento-stats.json
+            hts-voz/canora/beatriz/pipeline.log
+          retention-days: 30
+          overwrite: true
