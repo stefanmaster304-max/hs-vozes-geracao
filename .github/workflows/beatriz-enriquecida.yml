@@ -1,0 +1,30 @@
+name: Gerar corpus enriquecido Beatriz (piloto 400)
+on:
+  workflow_dispatch:
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar espeak-ng e dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng
+          pip install kokoro soundfile huggingface_hub faster-whisper
+      - name: Gerar shard enriquecido
+        run: |
+          python beatriz-enriquecida/gerar_beatriz_enriquecida.py \
+            --shard "${{ matrix.shard }}" --shard-size 100 \
+            --frases beatriz-enriquecida/frases-piloto.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beatriz-enriquecida-shard${{ matrix.shard }}
+          path: saida/
+          retention-days: 30
