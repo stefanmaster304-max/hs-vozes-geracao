@@ -1,0 +1,23 @@
+name: Rodada seca fonte unica (amostras)
+on:
+  workflow_dispatch:
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar espeak-ng e dependencias
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng
+          pip install kokoro soundfile huggingface_hub faster-whisper scipy
+      - name: Gerar rodada seca
+        run: python gerar_rodada_seca.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rodada-seca
+          path: seca/
+          retention-days: 30
