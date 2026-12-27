@@ -5,13 +5,14 @@ on:
       seed_offset:
         description: "Offset de seed para regerar"
         default: "0"
-      only:
-        description: "So esta candidata (ex.: candidata2)"
-        default: ""
 jobs:
   gerar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        candidata: [candidata1, candidata2, candidata3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,12 +27,14 @@ jobs:
         run: |
           python -c "from huggingface_hub import snapshot_download; snapshot_download('openbmb/VoxCPM2', local_dir='VoxCPM2')"
           python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign', local_dir='Qwen3-TTS-12Hz-1.7B-VoiceDesign')"
-      - name: Gerar referencias + clipes pt-BR
+      - name: Gerar referencia + clipes pt-BR
         env:
           SEED_OFFSET: ${{ inputs.seed_offset }}
-          ONLY: ${{ inputs.only }}
+          ONLY: ${{ matrix.candidata }}
         run: python gerar-v4.py
-      - uses: actions/upload-artifact@v4
+      - if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: vozes-v4
+          name: vozes-v4-${{ matrix.candidata }}
           path: saida/
+          if-no-files-found: ignore
