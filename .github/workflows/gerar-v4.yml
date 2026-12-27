@@ -5,6 +5,9 @@ on:
       seed_offset:
         description: "Offset de seed para regerar"
         default: "0"
+      candidatas:
+        description: "Lista JSON de candidatas"
+        default: '["candidata1","candidata2","candidata3"]'
 jobs:
   gerar:
     runs-on: ubuntu-latest
@@ -12,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        candidata: [candidata1, candidata2, candidata3]
+        candidata: ${{ fromJSON(inputs.candidatas) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
