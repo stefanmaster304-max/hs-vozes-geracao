@@ -40,12 +40,13 @@ VOZES = {
     "candidata2": {
         "anuncio": "Amostra número dois.",
         "seed_design": 20261272, "seed_vox": 20261282,
-        "descricao": ("A woman in her late twenties with a bright, clear and "
-                      "energetic voice, firm and well-projected. Crisp precise "
-                      "articulation, strong presence, full voice, never breathy "
-                      "or whispery. A mature adult woman with a clean "
-                      "luminous timbre, medium pitch, clearly adult and never "
-                      "high-pitched, and a lively confident pace."),
+        "descricao": ("A woman in her late twenties, a schoolteacher with a "
+                      "clear, firm and well-projected voice. Precise diction "
+                      "and crisp consonants, strong presence, full voice, "
+                      "never breathy or whispery. A mature adult woman with "
+                      "a clean focused timbre, medium-low pitch, clearly "
+                      "adult and never high-pitched, speaking at a brisk "
+                      "confident pace."),
     },
     "candidata3": {
         "anuncio": "Amostra número três.",
