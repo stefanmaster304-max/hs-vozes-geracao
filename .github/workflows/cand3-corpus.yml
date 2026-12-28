@@ -1,0 +1,43 @@
+name: cand3-corpus
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: swap e limpeza
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          sudo fallocate -l 6G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            VoxCPM2
+          key: julie-voxcpm2-v1
+      - name: deps
+        run: |
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install voxcpm==2.0.3 soundfile huggingface_hub "transformers<5"
+          test -f VoxCPM2/config.json || python -c "from huggingface_hub import snapshot_download; snapshot_download('openbmb/VoxCPM2',local_dir='VoxCPM2')"
+      - name: gerar shard
+        env:
+          SHARD: ${{ matrix.shard }}
+        working-directory: cand3
+        run: INICIO=$((SHARD * 20)) QUANTIDADE=20 python gerar_corpus_cand3.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cand3-corpus-${{ matrix.shard }}
+          path: cand3/saida
+          retention-days: 7
