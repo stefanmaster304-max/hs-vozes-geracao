@@ -1,0 +1,481 @@
+ordem	id	categoria	texto
+0	E2850	finais_m_s_r_l	Logo cedo, a Beatriz procurou um lugar tranquilo para ler.
+1	E1705	vogais_abertas_fechadas	O Guilherme viu um jacaré no rio distante.
+2	E0263	silabas_isoladas	A sílaba rra aparece na palavra carro.
+3	E0819	d_medial	A minha avó ajudou a comunidade depois da enchente.
+4	E0201	silabas_complexas_cvc	Durante o passeio, o João chegou em segundo lugar na corrida.
+5	E1950	acessibilidade_leitor_tela	O som do chê de chuva ficou bem marcado.
+6	E2447	vogais_abertas_fechadas	A minha avó esperou o mês inteiro pela resposta sem reclamar de coisa alguma e agradeceu com um sorriso.
+7	E2992	finais_m_s_r_l	O Daniel aproveitou as férias inteiras no sítio depois de respirar fundo algumas vezes e ficou em silêncio por um instante.
+8	E1645	vogais_abertas_fechadas	O carteiro esperou até a chuva passar de vez, mas depois fechou a porta com cuidado.
+9	E0748	d_medial	A Ana fez o pedido com educação e paciência, mas depois tomou um gole de café.
+10	E1674	acessibilidade_leitor_tela	Pressione Page Down para buscar uma palavra no texto.
+11	E2348	silabas_complexas_cvc	Ao voltar da feira, a Maria atravessou a ponte estreita sobre o rio.
+12	E2144	finais_m_s_r_l	A Lúcia leu a mensagem inteira com calma.
+13	E1819	d_inicial	A vizinha fez um desenho bonito no caderno.
+14	E1734	d_inicial	Ela dormiu cedo e descansou bastante.
+15	E2359	gu_qu	A vizinha guardou a chave dentro da gaveta no silêncio da noite tranquila.
+16	E0801	silabas_isoladas	As sílabas com som nasal são ão, ãe e õe, treinadas no exercício da manhã.
+17	E2593	h_mudo_inicial	A minha avó chegou na hora marcada para a reunião e fechou a porta com cuidado.
+18	E0156	soletracao_letras	A letra zê é a vigésima sexta letra do alfabeto.
+19	E1230	digrafos_ch_lh_nh	Na hora do café, o vizinho chorou de alegria com a notícia boa.
+20	E0308	d_inicial	O Fábio deixou o recado escrito na mesa com as mãos tremendo um pouco e guardou tudo na gaveta.
+21	E2505	vogais_nasais	O Pedro cozinhou feijão preto para o almoço sem fazer barulho nenhum.
+22	E2997	digrafos_ch_lh_nh	O amigo da família fez carinho no gato da vizinha e sorriu com alívio.
+23	E0991	silabas_isoladas	Ela leu as sílabas ja, je, ji, jo e ju devagar, uma de cada vez, em voz alta.
+24	E0463	d_palatalizacao	Ela foi direto para casa depois da aula no caminho de volta para casa e chamou a família para perto.
+25	E1977	leitura_longa	Quando a chuva começou a cair sobre o telhado e o vento balançava as árvores do quintal inteiro, a Dora conheceu o marido da vizinha nova antes que a chuva forte começasse e obrigasse todo mundo a correr para dentro de casa.
+26	E1757	leitura_longa	Na tarde quente de domingo, com as crianças brincando no quintal e a avó contando histórias antigas, o estudante conheceu o marido da vizinha nova depois de respirar fundo, olhar pela janela e lembrar de tudo o que tinha acontecido naquele ano.
+27	E0584	leitura_longa	Naquela manhã de sábado, quando o sol ainda estava baixo e o cheiro de café tomava a cozinha inteira, a Lúcia espremeu o limão fresco no suco enquanto as crianças brincavam no quintal e a avó contava histórias antigas da família inteira.
+28	E2473	encontros_consonantais	O carteiro sentou na pedra lisa do rio.
+29	E0685	h_mudo_inicial	A Ana conheceu um homem gentil na feira durante a conversa com a família e agradeceu com um sorriso.
+30	E0610	soletracao_letras	Antes da letra dê, vem a letra cê no alfabeto.
+31	E2752	silabas_complexas_cvc	A Ana acendeu a luz do quarto escuro no caminho de volta para casa.
+32	E1142	h_mudo_inicial	O meu irmão agiu com humildade diante dos elogios depois de ouvir a notícia inteira e ligou para um amigo antigo.
+33	E0694	pontuacao_variada	Não se esqueça do guarda-chuva hoje, Ana!
+34	E2351	vogais_abertas_fechadas	O Fábio comeu um pêssego maduro depois do almoço depois de pensar bastante no assunto.
+35	E1516	h_mudo_inicial	O vizinho defendeu a honra da família com firmeza.
+36	E1065	cotidiano	Antes de dormir, o vizinho ajudou a avó a descascar as verduras depois de pensar bastante no assunto.
+37	E0768	silabas_complexas_cvc	O Daniel subiu o monte atrás da casa da avó durante o passeio pelo bairro inteiro.
+38	E0675	vogais_abertas_fechadas	O carteiro colocou os óculos novos para ler logo depois do café da manhã.
+39	E0922	numeros_datas_horas	Ele leu 234 páginas antes de dormir ontem à noite.
+40	E2506	d_medial	Quando cheguei em casa, a Helena levantou a bandeira na praça central com um sorriso tranquilo no rosto.
+41	E0280	silabas_isoladas	Em voz alta, repetimos as sílabas ca, ce, ci, co e cu com calma.
+42	E0465	d_palatalizacao	O carteiro tomou a decisão depois de pensar bastante antes de guardar tudo na gaveta.
+43	E2751	finais_m_s_r_l	Quando cheguei em casa, o estudante estudou português durante a tarde toda.
+44	E2301	silabas_isoladas	As sílabas terminadas em erre são ar, er, ir, or e ur, treinadas devagar e com clareza.
+45	E2923	cotidiano	O Daniel regou as plantas da varanda com cuidado.
+46	E0296	digrafos_ch_lh_nh	A vizinha da esquina cozinhou milho verde para a família sem pressa nenhuma naquele momento.
+47	E1643	leitura_longa	Naquela manhã de sábado, quando o sol ainda estava baixo e o cheiro de café tomava a cozinha inteira, o Daniel guardou as compras no armário da cozinha enquanto o café esfriava na mesa e a conversa seguia tranquila entre risadas e lembranças antigas.
+48	E1784	gu_qu	A minha avó ficou tranquilo durante a prova inteira no fim da tarde e respirou fundo.
+49	E1733	vogais_abertas_fechadas	A minha avó abraçou a vovó e o vovô com carinho antes que a chuva começasse.
+50	E0899	vogais_nasais	O estudante guardou a bicicleta na garagem estreita.
+51	E2569	h_mudo_inicial	O jardineiro valorizou a honestidade acima de tudo depois de um dia longo.
+52	E2757	vogais_nasais	A vizinha da esquina conversou com o homem da feira; depois, anotou tudo no caderno.
+53	E1484	ditongos	O rapaz viu um boi pastando no campo verde no caminho de volta para casa.
+54	E1323	acessibilidade_leitor_tela	Nas configurações de acessibilidade, teste o eco de teclas e ouça o resultado com atenção.
+55	E1373	d_medial	A vizinha da esquina contou a novidade para a família reunida.
+56	E2805	vogais_nasais	O amigo da família chegou então na hora combinada depois de pensar bastante no assunto.
+57	E2941	d_final_silaba	A professora admitiu a derrota sem reclamar de nada.
+58	E2703	acessibilidade_leitor_tela	Nas configurações de acessibilidade, altere o volume da fala e ouça o resultado com atenção.
+59	E1971	cotidiano	A Helena preparou a mochila para o dia seguinte no caminho de volta para casa.
+60	E1160	d_palatalizacao	A Maria evitou a discussão na mesa do almoço.
+61	E0286	pontuacao_variada	Quando abriu a carta antiga, Fábio ficou em silêncio...
+62	E1755	digrafos_ch_lh_nh	O Rafael varreu a folha seca do quintal.
+63	E0938	d_palatalizacao	O estudante disse bom dia para todos na sala, mas depois sorriu com alívio.
+64	E0776	numeros_datas_horas	A temperatura chegou a 28 graus durante a tarde.
+65	E2624	gu_qu	A Maria guardou o brinquedo novo na caixa; depois, acendeu a luz da sala.
+66	E2114	leitura_longa	Naquela manhã de sábado, quando o sol ainda estava baixo e o cheiro de café tomava a cozinha inteira, o meu irmão aprendeu a lição com muita atenção antes que a chuva forte começasse e obrigasse todo mundo a correr para dentro de casa.
+67	E0285	silabas_complexas_cvc	Depois do trabalho, o João bebeu água da fonte limpa da serra com vontade de continuar aprendendo sempre.
+68	E2420	d_inicial	Durante o passeio, o meu irmão dançou na festa até tarde.
+69	E0143	encontros_consonantais	Ela girava o globo antigo da escola no fim da tarde e chamou a família para perto.
+70	E2330	numeros_datas_horas	O pacote custa R$ 657,33 com a entrega já incluída.
+71	E1278	d_palatalizacao	O carteiro aceitou a derrota com dignidade rara e sentou na cadeira da varanda.
+72	E0487	silabas_complexas_cvc	Na hora do café, o estudante estudou português durante a tarde toda.
+73	E2432	numeros_datas_horas	Faltam 45 minutos para o ônibus sair da rodoviária.
+74	E2286	cotidiano	A professora acordou cedo e preparou o café e fechou a porta com cuidado.
+75	E0354	finais_m_s_r_l	Quando cheguei em casa, o Rafael guardou a bicicleta na garagem estreita.
+76	E2394	soletracao_letras	A palavra vizinho se soletra assim: vê, i, zê, i, ene, agá e ó.
+77	E2909	soletracao_letras	A palavra tela se soletra assim: tê, é, ele e a.
+78	E2717	pontuacao_variada	Como se escreve a palavra esperança corretamente?
+79	E2740	digrafos_ch_lh_nh	A Ana achou a carteira perdida no chão sem reclamar de coisa alguma.
+80	E0741	digrafos_ch_lh_nh	Antes de sair de casa, a vizinha fez carinho no gato da vizinha.
+81	E1530	numeros_datas_horas	O trem parte às 9 horas e 15 minutos e chega às 15h50.
+82	E2596	numeros_datas_horas	O desconto é de 36% para pagamento no Pix.
+83	E0527	silabas_complexas_cvc	O carteiro pintou a parede de verde claro e respirou fundo.
+84	E2102	acessibilidade_leitor_tela	Pressione a seta para cima para voltar ao item anterior.
+85	E0503	d_inicial	A Helena desejou boa sorte para todos.
+86	E2212	numeros_datas_horas	O caminho tem 446 quilômetros até a cidade vizinha.
+87	E0997	numeros_datas_horas	A viagem dura 5 horas e 36 minutos.
+88	E0519	x_c_ss_rr	O rapaz ouviu o coração bater bem forte durante o passeio pelo bairro inteiro.
+89	E2654	d_palatalizacao	A minha irmã dividiu as tarefas com o irmão e tomou um gole de café.
+90	E1693	vogais_nasais	No sábado passado, a Ana fez uma viagem longa de ônibus logo depois do café da manhã.
+91	E2004	ditongos	O Guilherme guardou a casa durante a viagem sem fazer barulho nenhum e sorriu com alívio.
+92	E1290	vogais_abertas_fechadas	No meio da tarde, a Beatriz pegou o ônibus lotado da manhã.
+93	E2944	leitura_longa	No caminho de volta da feira, com a sacola cheia de frutas e o coração tranquilo depois da conversa, ela elogiou a qualidade do trabalho entregue com a voz bem tranquila, palavra por palavra, sem pressa nenhuma de terminar a leitura.
+94	E2365	finais_m_s_r_l	O vizinho leu o jornal inteiro pela manhã sem reclamar de coisa alguma.
+95	E2986	cotidiano	Depois do almoço, o professor visitou a vizinha doente com um caldo quente.
+96	E1614	d_final_silaba	A Maria trabalhou na administração da escola municipal; depois, olhou para a janela.
+97	E1740	silabas_complexas_cvc	Durante a conversa, a Maria olhou o sol nascer atrás da serra perto da porta da cozinha.
+98	E0085	d_medial	O João procurou o gato escondido no quintal no fim da tarde.
+99	E0005	cotidiano	A Helena alimentou o cachorro e o gato do quintal.
+100	E1619	gu_qu	O professor ficou aqui esperando a resposta certa para não esquecer de nada depois e continuou a conversa.
+101	E2007	leitura_longa	Naquela manhã de sábado, quando o sol ainda estava baixo e o cheiro de café tomava a cozinha inteira, o Rafael comeu pão quente com manteiga sem perceber que o tempo passava depressa e que a noite já caía sobre a cidade inteira.
+102	E0966	encontros_consonantais	O Rafael explicou tudo de modo claro e calmo logo depois do café da manhã e continuou a conversa.
+103	E1119	silabas_isoladas	Juntando quei e jo, formamos a palavra queijo.
+104	E1201	encontros_consonantais	O meu avô explicou tudo de modo claro e calmo e tomou um gole de café.
+105	E0405	pontuacao_variada	Você já viu Beatriz hoje de manhã?
+106	E2410	x_c_ss_rr	O meu avô viu a moça passar pela calçada perto da janela da sala e guardou tudo na gaveta.
+107	E1748	gu_qu	O amigo da família explicou porque chegou atrasado na reunião na varanda da casa da avó e preparou um chá bem quente.
+108	E2460	encontros_consonantais	A professora terminou o trabalho pesado do campo.
+109	E2861	acessibilidade_leitor_tela	Pressione a tecla Tab para voltar ao item anterior.
+110	E2600	soletracao_letras	A letra xis aparece na palavra exercício.
+111	E1375	soletracao_letras	A letra tê é a vigésima letra do alfabeto.
+112	E1349	d_final_silaba	A Helena admoestou o aluno com firmeza e respeito, mas depois chamou a família para perto.
+113	E2279	ditongos	A Lúcia bebeu leite quente antes de dormir antes da reunião com a turma.
+114	E0116	ditongos	O estudante guardou o ouro antigo da família.
+115	E1742	h_mudo_inicial	A moça olhou o horizonte no fim da tarde; depois, olhou o céu por alguns minutos.
+116	E2353	vogais_abertas_fechadas	A estudante abraçou o bebê com muito cuidado durante o passeio pelo bairro inteiro e sorriu com alívio.
+117	E0602	gu_qu	O Guilherme contou quatro histórias para as crianças e chamou a família para perto.
+118	E1245	d_final_silaba	O motorista trabalhou na administração da escola municipal; depois, ficou em silêncio por um instante.
+119	E1113	d_palatalizacao	Depois do trabalho, a Maria chegou depois do jantar da família sem fazer barulho nenhum.
+120	E0379	vogais_nasais	Ele plantou algodão no roçado da família.
+121	E1845	d_final_silaba	A Beatriz guardou o aparelho adquirido na loja para não esquecer de nada depois e olhou o céu por alguns minutos.
+122	E2309	leitura_longa	Quando a chuva começou a cair sobre o telhado e o vento balançava as árvores do quintal inteiro, o carteiro trouxe também o caderno de desenho depois de respirar fundo, olhar pela janela e lembrar de tudo o que tinha acontecido naquele ano.
+123	E2676	h_mudo_inicial	O estudante chegou na hora marcada para a reunião no caminho de volta para casa e respirou fundo.
+124	E1681	soletracao_letras	A letra i é a nona letra do alfabeto.
+125	E1088	leitura_longa	Quando a chuva começou a cair sobre o telhado e o vento balançava as árvores do quintal inteiro, a Maria subiu a ladeira com passos curtos sem perceber que o tempo passava depressa e que a noite já caía sobre a cidade inteira.
+126	E2887	cotidiano	A cozinheira limpou a mesa depois do jantar com a voz bem tranquila e firme.
+127	E0066	cotidiano	A vizinha ouviu o rádio durante o café da manhã, mas depois olhou o céu por alguns minutos.
+128	E0175	d_final_silaba	O meu avô enfrentou a adversidade com muita coragem, mas depois acendeu a luz da sala.
+129	E1285	gu_qu	O meu avô sentiu o sol quente no rosto antes de sair de casa.
+130	E0987	x_c_ss_rr	A criança viu o ônibus passar pela avenida no caminho de volta para casa.
+131	E0883	d_medial	O Fábio estudou a unidade inteira do livro antes da reunião com a turma e continuou a conversa.
+132	E1722	vogais_nasais	A Ana ouviu o caminhão subir a ladeira depois de respirar fundo algumas vezes.
+133	E2787	vogais_abertas_fechadas	A vizinha machucou o pé descalço no quintal; depois, agradeceu com um sorriso.
+134	E1998	acessibilidade_leitor_tela	Pressione a tecla F11 para voltar ao item anterior.
+135	E2493	d_final_silaba	O João adquiriu experiência trabalhando no campo no fim da tarde.
+136	E0390	ditongos	A Lúcia bebeu leite quente antes de dormir com a ajuda de um amigo próximo.
+137	E2455	d_medial	O carteiro procurou o gato escondido no quintal sem pressa nenhuma naquele momento e ligou para um amigo antigo.
+138	E0139	encontros_consonantais	A minha irmã explicou tudo de modo claro e calmo.
+139	E2916	vogais_abertas_fechadas	O amigo da família comeu um pêssego maduro depois do almoço depois de pensar bastante no assunto.
+140	E0031	pontuacao_variada	Que dia bonito para passear na varanda, Ana!
+141	E1423	d_inicial	No caminho de volta, ela fez um desenho bonito no caderno sem pressa nenhuma naquele momento.
+142	E0480	h_mudo_inicial	A minha avó olhou o horizonte no fim da tarde antes da reunião com a turma.
+143	E1621	gu_qu	O carteiro sentiu o sol quente no rosto depois de pensar bastante no assunto e olhou para a janela.
+144	E1351	h_mudo_inicial	O professor chegou na hora marcada para a reunião; depois, chamou a família para perto.
+145	E1767	finais_m_s_r_l	O Fábio vestiu a camisa azul da festa com as mãos tremendo um pouco.
+146	E0667	x_c_ss_rr	O Daniel pisou no barro molhado do caminho antes de apagar a luz do quarto.
+147	E2038	silabas_isoladas	Ela leu as sílabas ca, ce, ci, co e cu devagar, uma de cada vez, durante o treino de voz.
+148	E0847	soletracao_letras	A letra a é a primeira letra do alfabeto.
+149	E0934	cotidiano	A estudante guardou as compras no armário da cozinha, mas depois anotou tudo no caderno.
+150	E2094	d_palatalizacao	A estudante escreveu no diário antes de dormir antes da reunião com a turma.
+151	E1356	encontros_consonantais	Ele plantou flores coloridas no canteiro antes de guardar tudo na gaveta e acendeu a luz da sala.
+152	E0271	leitura_longa	Durante a viagem longa de ônibus, enquanto a paisagem passava devagar pela janela empoeirada, o meu avô agradeceu a oportunidade com um sorriso enquanto as crianças brincavam no quintal e a avó contava histórias antigas da família inteira.
+153	E1864	acessibilidade_leitor_tela	Pressione a barra de espaço para buscar uma palavra no texto.
+154	E1357	leitura_longa	Na tarde quente de domingo, com as crianças brincando no quintal e a avó contando histórias antigas, a estudante desenhou a imagem colorida do livro sem perceber que o tempo passava depressa e que a noite já caía sobre a cidade inteira.
+155	E0673	x_c_ss_rr	A Maria deu um exemplo claro para a turma; depois, tomou um gole de café.
+156	E2295	leitura_longa	Durante a viagem longa de ônibus, enquanto a paisagem passava devagar pela janela empoeirada, a professora escovou os dentes antes de dormir depois de ouvir cada palavra com atenção, guardar o recado na memória e sorrir com alívio.
+157	E0528	numeros_datas_horas	O desconto de 58% vale somente até 03/05/2025.
+158	E1953	x_c_ss_rr	A cozinheira viu o carro vermelho passar depressa no caminho de volta para casa e guardou tudo na gaveta.
+159	E0126	d_final_silaba	O João chamou a Ingrid para almoçar em casa enquanto o café esfriava na mesa.
+160	E1751	ditongos	Durante o passeio, o Pedro assistiu à aula inteira com atenção durante o passeio pelo bairro inteiro.
+161	E2299	cotidiano	A moça regou as plantas da varanda com cuidado antes de apagar a luz do quarto.
+162	E2880	d_inicial	O amigo da família dançou na festa até tarde enquanto o café esfriava na mesa e agradeceu com um sorriso.
+163	E0811	soletracao_letras	A letra tê aparece na palavra tela.
+164	E1135	silabas_complexas_cvc	A cozinheira sentiu o calor forte do meio-dia sem pressa nenhuma naquele momento e olhou o céu por alguns minutos.
+165	E1869	d_palatalizacao	O estudante dividiu as tarefas com o irmão.
+166	E1862	soletracao_letras	Depois da letra vê, vem a letra dáblio no alfabeto.
+167	E1383	silabas_complexas_cvc	A Beatriz colheu uma flor bonita no jardim antes de sair de casa.
+168	E1628	leitura_longa	Antes de apagar a luz do quarto, com o livro aberto sobre a cama e a história quase no fim, o Daniel ajudou a avó a descascar as verduras com a voz bem tranquila, palavra por palavra, sem pressa nenhuma de terminar a leitura.
+169	E2456	gu_qu	O Daniel contou quatro histórias para as crianças e chamou a família para perto.
+170	E0796	vogais_nasais	No sábado passado, a minha avó chegou então na hora combinada.
+171	E1919	x_c_ss_rr	A Dora leu o texto longo com atenção, mas depois chamou a família para perto.
+172	E1582	cotidiano	A Beatriz lavou a louça depois do almoço.
+173	E2589	silabas_isoladas	A sílaba bra aparece na palavra branco.
+174	E1331	soletracao_letras	A letra a aparece na palavra carro.
+175	E1717	encontros_consonantais	O Rafael tocou flauta doce na apresentação no silêncio da noite tranquila.
+176	E0356	cotidiano	A vizinha da esquina ligou para a mãe no fim da tarde e tomou um gole de café.
+177	E2002	vogais_nasais	O professor desenhou a imagem colorida do livro com a ajuda de um amigo próximo e tomou um gole de café.
+178	E1699	d_final_silaba	A Helena usou um advérbio na frase do exercício com cuidado para não errar nada.
+179	E0971	d_palatalizacao	A Lúcia escovou o dente antes de dormir; depois, acendeu a luz da sala.
+180	E0629	soletracao_letras	Repita comigo, letra por letra: eme, a, ene, agá e a com til, formando a palavra manhã.
+181	E2267	leitura_longa	Antes de apagar a luz do quarto, com o livro aberto sobre a cama e a história quase no fim, o rapaz guardou o presente recebido com carinho sem perceber que o tempo passava depressa e que a noite já caía sobre a cidade inteira.
+182	E1527	digrafos_ch_lh_nh	O João varreu a folha seca do quintal depois de um dia longo e olhou o céu por alguns minutos.
+183	E0944	gu_qu	A moça visitou o aquário grande da capital no fim da tarde e sorriu com alívio.
+184	E1281	pontuacao_variada	— Que horas são agora? — perguntou Rafael, preocupado.
+185	E2958	silabas_isoladas	A sílaba nho aparece na palavra ninho.
+186	E0931	d_medial	O amigo da família fez o pedido com educação e paciência.
+187	E2631	numeros_datas_horas	O telefone da loja termina em 9014, anote aí.
+188	E2411	digrafos_ch_lh_nh	A Lúcia chegou cedo para a reunião da escola perto da porta da cozinha e preparou um chá bem quente.
+189	E0843	digrafos_ch_lh_nh	A vizinha da esquina tomou banho quente depois do trabalho, mas depois fechou a porta com cuidado.
+190	E0290	x_c_ss_rr	A criança trocou a peça quebrada da bicicleta sem fazer barulho nenhum.
+191	E2205	silabas_isoladas	Ela leu as sílabas va, ve, vi, vo e vu devagar, uma de cada vez, com a professora.
+192	E1089	x_c_ss_rr	A Beatriz encheu a garrafa de água gelada; depois, ligou para um amigo antigo.
+193	E0388	d_final_silaba	O meu avô respeitou o adversário durante o jogo inteiro para não esquecer de nada depois e preparou um chá bem quente.
+194	E2491	d_inicial	O professor desejou boa sorte para todos.
+195	E1648	leitura_longa	Logo depois do café da manhã, quando a casa acordava devagar e o rádio tocava baixinho na cozinha, o Fábio contou a novidade para a família reunida depois de respirar fundo, olhar pela janela e lembrar de tudo o que tinha acontecido naquele ano.
+196	E2370	d_final_silaba	O professor usou um advérbio na frase do exercício enquanto o café esfriava na mesa.
+197	E0198	leitura_longa	Na tarde quente de domingo, com as crianças brincando no quintal e a avó contando histórias antigas, a vizinha desenhou a imagem colorida do livro depois de respirar fundo, olhar pela janela e lembrar de tudo o que tinha acontecido naquele ano.
+198	E2201	pontuacao_variada	Ele guardou tudo na mochila: manteiga, milho e leite.
+199	E1464	d_final_silaba	Antes de dormir, a Ana adquiriu o hábito de ler toda noite.
+200	E1997	x_c_ss_rr	Ao voltar da feira, a enfermeira sentiu dor na cabeça durante a tarde perto da janela da sala.
+201	E0174	d_palatalizacao	O professor dividiu as tarefas com o irmão.
+202	E0213	cotidiano	A vizinha levou o lixo para a calçada e anotou tudo no caderno.
+203	E0800	pontuacao_variada	A palavra certa era... como é mesmo que se diz, Maria?
+204	E0080	x_c_ss_rr	O Pedro ouviu a professora explicar a lição.
+205	E0687	numeros_datas_horas	A receita pede 3,5 xícara de açúcar e 4 ovos.
+206	E2362	vogais_abertas_fechadas	O vizinho tomou café forte sem açúcar e preparou um chá bem quente.
+207	E1386	encontros_consonantais	O amigo da família vestiu a blusa azul da irmã no caminho de volta para casa e respirou fundo.
+208	E1553	finais_m_s_r_l	O Daniel vestiu a camisa azul da festa perto da janela da sala e agradeceu com um sorriso.
+209	E1362	numeros_datas_horas	O preço subiu de R$ 1.682,63 para R$ 3.754,62 em um mês.
+210	E1252	finais_m_s_r_l	O amigo da família calçou o tênis novo para correr.
+211	E1823	x_c_ss_rr	O Guilherme deixou o recado escrito na mesa.
+212	E1879	cotidiano	A vizinha ajudou a avó a descascar as verduras enquanto o café esfriava na mesa.
+213	E1033	d_final_silaba	A minha avó contratou um advogado experiente da cidade antes de apagar a luz do quarto e anotou tudo no caderno.
+214	E1381	finais_m_s_r_l	O professor ficou assim durante vários minutos; depois, continuou a conversa.
+215	E1374	acessibilidade_leitor_tela	Deslize com dois dedos para cima para abrir o aplicativo de mensagens.
+216	E1825	h_mudo_inicial	A Helena conheceu um homem gentil na feira durante a conversa com a família.
+217	E0623	silabas_isoladas	Juntando tra, ba e lho, formamos a palavra trabalho.
+218	E0918	d_inicial	O rapaz sentiu uma dor leve no dente sem pressa nenhuma naquele momento.
+219	E0561	digrafos_ch_lh_nh	Ele abraçou o filho com muito carinho.
+220	E0614	h_mudo_inicial	Na semana passada, o motorista admirou o herói da história contada enquanto o café esfriava na mesa.
+221	E0766	d_palatalizacao	A Dora comprou dezenove laranjas na feira livre sem pressa nenhuma naquele momento e agradeceu com um sorriso.
+222	E2830	vogais_nasais	O Daniel trouxe também o caderno de desenho e chamou a família para perto.
+223	E0816	pontuacao_variada	Muito obrigado pela ajuda de ontem, Daniel!
+224	E0699	gu_qu	O Pedro bebeu o líquido amargo do remédio e respirou fundo.
+225	E0884	silabas_complexas_cvc	No sábado passado, a criança atravessou a ponte estreita sobre o rio.
+226	E0569	d_medial	A enfermeira agradeceu a oportunidade com um sorriso; depois, sorriu com alívio.
+227	E1045	acessibilidade_leitor_tela	Pressione Shift mais Tab para voltar para a tela inicial.
+228	E1630	acessibilidade_leitor_tela	Deslize com dois dedos para cima para ouvir o menu principal.
+229	E2687	leitura_longa	Quando a chuva começou a cair sobre o telhado e o vento balançava as árvores do quintal inteiro, a Beatriz guardou o presente recebido com carinho antes que a chuva forte começasse e obrigasse todo mundo a correr para dentro de casa.
+230	E2402	acessibilidade_leitor_tela	O som do ene agá de ninho ficou bem suave.
+231	E2742	encontros_consonantais	O Pedro cantou a glória da vitória com a turma depois de pensar bastante no assunto.
+232	E2957	d_inicial	A vizinha da esquina decorou o poema inteiro em dois dias na varanda da casa da avó.
+233	E1787	leitura_longa	Naquela manhã de sábado, quando o sol ainda estava baixo e o cheiro de café tomava a cozinha inteira, o carteiro estudou a unidade inteira do livro enquanto as crianças brincavam no quintal e a avó contava histórias antigas da família inteira.
+234	E2048	pontuacao_variada	Que dia bonito para passear na praça, João!
+235	E0365	ditongos	Hoje de manhã, a cozinheira colocou o chapéu de palha na cabeça.
+236	E2030	d_inicial	O estudante dividiu o bolo com os amigos logo depois do café da manhã e sentou na cadeira da varanda.
+237	E1821	cotidiano	A enfermeira regou as plantas da varanda com cuidado e fechou a porta com cuidado.
+238	E2747	acessibilidade_leitor_tela	Nas configurações de acessibilidade, altere a altura da voz e ouça o resultado com atenção.
+239	E2417	acessibilidade_leitor_tela	O leitor de tela anunciou: janela fechada, área de trabalho.
+240	E2982	vogais_nasais	A Helena teve coragem de falar a verdade com cuidado para não errar nada e olhou o céu por alguns minutos.
+241	E0882	d_palatalizacao	O professor dedicou o poema para a mãe querida com vontade de continuar aprendendo sempre.
+242	E1780	encontros_consonantais	O carteiro plantou flores coloridas no canteiro com cuidado para não errar nada e ligou para um amigo antigo.
+243	E1671	numeros_datas_horas	O caminho tem 164 quilômetros até a cidade vizinha.
+244	E1620	vogais_nasais	Ela acordou cedo na manhã de sábado sem pressa nenhuma naquele momento.
+245	E2179	finais_m_s_r_l	Depois do almoço, o Pedro procurou um lugar tranquilo para ler no silêncio da noite tranquila.
+246	E2671	silabas_complexas_cvc	Ela chegou em segundo lugar na corrida.
+247	E2518	pontuacao_variada	O dia estava quente; mesmo assim, Hortência saiu para passear.
+248	E1042	pontuacao_variada	Maria pensou, pensou... e finalmente respondeu com calma.
+249	E1523	vogais_nasais	A criança chamou alguém para ajudar na mudança para não esquecer de nada depois e chamou a família para perto.
+250	E1187	leitura_longa	Durante a viagem longa de ônibus, enquanto a paisagem passava devagar pela janela empoeirada, o meu irmão conversou com a família na varanda antes que a chuva forte começasse e obrigasse todo mundo a correr para dentro de casa.
+251	E2071	acessibilidade_leitor_tela	Deslize com dois dedos para baixo para confirmar o botão de voltar.
+252	E0055	d_final_silaba	A Ana conheceu o David na feira livre.
+253	E2550	digrafos_ch_lh_nh	Ao acordar, o rapaz chorou de alegria com a notícia boa sem fazer barulho nenhum.
+254	E1283	pontuacao_variada	— Que horas são agora? — perguntou Helena, preocupado.
+255	E0193	d_inicial	A minha irmã disse a verdade sem medo nenhum com um sorriso tranquilo no rosto e olhou para a janela.
+256	E0293	leitura_longa	Antes de apagar a luz do quarto, com o livro aberto sobre a cama e a história quase no fim, o vizinho regou as plantas da varanda com cuidado com o coração apertado de saudade, mas também cheio de esperança pelo dia que viria depois.
+257	E1508	d_final_silaba	O professor contratou um advogado experiente da cidade com as mãos tremendo um pouco.
+258	E2935	d_medial	O Fábio defendeu a liberdade de expressão sempre.
+259	E0640	d_inicial	O Daniel duvidou da notícia por um instante antes de apagar a luz do quarto.
+260	E0135	cotidiano	Ao voltar da feira, o João preparou a mochila para o dia seguinte com calma e muita atenção.
+261	E2000	silabas_isoladas	Antes de começar a história, repetimos as sílabas ta, te, ti, to e tu com calma.
+262	E2259	digrafos_ch_lh_nh	Ao acordar, a estudante viu um ninho pequeno na árvore do quintal.
+263	E1831	vogais_abertas_fechadas	O meu irmão sentou no sofá macio da sala e sentou na cadeira da varanda.
+264	E0148	numeros_datas_horas	O encontro será na quinta-feira, às 5h55.
+265	E0262	encontros_consonantais	A moça empilhou o bloco de madeira no canto enquanto o café esfriava na mesa.
+266	E2726	d_palatalizacao	A Lúcia fez o desenho com lápis de cor antes que a chuva começasse.
+267	E1644	ditongos	O meu irmão aprendeu a língua nova com paciência durante a conversa com a família.
+268	E1435	cotidiano	A minha avó tomou banho quente depois do trabalho.
+269	E2037	ditongos	Ao acordar, a Lúcia defendeu o direito de estudar sempre.
+270	E0639	digrafos_ch_lh_nh	Hoje de manhã, a vizinha da esquina cozinhou milho verde para a família sem fazer barulho nenhum.
+271	E1389	silabas_complexas_cvc	O motorista buscou a paz dentro de casa antes que a chuva começasse.
+272	E0868	encontros_consonantais	No caminho de volta, a Helena dobrou a blusa limpa com cuidado durante o passeio pelo bairro inteiro.
+273	E1575	numeros_datas_horas	O código de confirmação é 2517, válido por 51 minutos.
+274	E1544	encontros_consonantais	O carteiro entrou na classe nova com vergonha durante o passeio pelo bairro inteiro.
+275	E0370	d_inicial	Na semana passada, o motorista tirou a dúvida com a professora sem pressa nenhuma naquele momento.
+276	E0700	h_mudo_inicial	Quando cheguei em casa, o rapaz mostrou habilidade para consertar o rádio antes que a chuva começasse.
+277	E0930	pontuacao_variada	Ele guardou tudo na mochila: farinha, arroz e mandioca.
+278	E1772	d_palatalizacao	A vizinha da esquina esperou desde cedo na porta da escola com a voz bem tranquila e firme.
+279	E1195	pontuacao_variada	Que cheiro gostoso de café fresco, João!
+280	E1902	pontuacao_variada	Onde você guardou a mochila ontem à noite?
+281	E0900	silabas_isoladas	As sílabas terminadas em erre são ar, er, ir, or e ur, treinadas com a professora.
+282	E0813	d_inicial	O meu irmão dormiu cedo e descansou bastante antes de apagar a luz do quarto.
+283	E0903	vogais_abertas_fechadas	O jardineiro esperou até a chuva passar de vez, mas depois fechou a porta com cuidado.
+284	E0333	gu_qu	Depois da chuva, o motorista ficou aqui esperando a resposta certa depois de pensar bastante no assunto.
+285	E2965	d_palatalizacao	No meio da tarde, o meu avô dividiu as tarefas com o irmão.
+286	E2092	leitura_longa	Durante a viagem longa de ônibus, enquanto a paisagem passava devagar pela janela empoeirada, a vizinha fez uma caminhada longa pela estrada de terra enquanto o café esfriava na mesa e a conversa seguia tranquila entre risadas e lembranças antigas.
+287	E0082	leitura_longa	Antes de apagar a luz do quarto, com o livro aberto sobre a cama e a história quase no fim, a Beatriz conversou com o homem da feira antes que a chuva forte começasse e obrigasse todo mundo a correr para dentro de casa.
+288	E1086	ditongos	O Pedro abraçou a mamãe antes de sair enquanto o café esfriava na mesa.
+289	E0119	leitura_longa	Durante a viagem longa de ônibus, enquanto a paisagem passava devagar pela janela empoeirada, ele ouviu o rádio durante o café da manhã enquanto as crianças brincavam no quintal e a avó contava histórias antigas da família inteira.
+290	E0317	silabas_complexas_cvc	No sábado passado, o meu irmão voltou tarde para casa depois da aula.
+291	E1994	cotidiano	O Daniel guardou as compras no armário da cozinha antes de apagar a luz do quarto.
+292	E0964	ditongos	Depois do almoço, a Dora comeu o bolo inteiro com os amigos depois de respirar fundo algumas vezes.
+293	E1546	gu_qu	Depois do trabalho, a vizinha leu sobre a guerra antiga no livro no silêncio da noite tranquila.
+294	E1609	encontros_consonantais	O meu avô viveu um momento pleno de alegria antes de apagar a luz do quarto.
+295	E2198	encontros_consonantais	O carteiro vestiu a camisa branca da festa durante a conversa com a família.
+296	E0434	pontuacao_variada	Daniel explicou o plano inteiro: sair cedo, almoçar na vila e voltar antes da noite.
+297	E2215	gu_qu	O Rafael aceitou qualquer ajuda oferecida pelos amigos com as mãos tremendo um pouco.
+298	E2206	vogais_abertas_fechadas	A vizinha estudou português e inglês na escola antes de apagar a luz do quarto e fechou a porta com cuidado.
+299	E1541	vogais_abertas_fechadas	O Fábio esperou até a chuva passar de vez e guardou tudo na gaveta.
+300	E0567	vogais_nasais	O motorista acordou cedo na manhã de sábado depois de um dia longo e tomou um gole de café.
+301	E2955	d_medial	No sábado passado, o Rafael defendeu a liberdade de expressão sempre antes que a chuva começasse.
+302	E1371	soletracao_letras	A letra ene é a décima quarta letra do alfabeto.
+303	E0940	leitura_longa	Durante a viagem longa de ônibus, enquanto a paisagem passava devagar pela janela empoeirada, ela lavou a louça depois do almoço sem perceber que o tempo passava depressa e que a noite já caía sobre a cidade inteira.
+304	E1340	d_medial	Quando cheguei em casa, a professora conheceu o marido da vizinha nova.
+305	E0446	d_medial	A Helena preparou a comida com tempero caseiro, mas depois continuou a conversa.
+306	E0349	encontros_consonantais	O estudante dobrou a blusa limpa com cuidado no silêncio da noite tranquila e chamou a família para perto.
+307	E2642	d_inicial	No caminho de volta, a moça duvidou da notícia por um instante antes da reunião com a turma.
+308	E1603	finais_m_s_r_l	Na semana passada, a Ana leu a mensagem inteira com calma.
+309	E2790	pontuacao_variada	— Que horas são agora? — perguntou Fábio, preocupado.
+310	E0609	ditongos	A minha avó assistiu à aula inteira com atenção com vontade de continuar aprendendo sempre.
+311	E1046	vogais_nasais	A moça esperou na estação cheia da cidade sem pressa nenhuma naquele momento.
+312	E0130	digrafos_ch_lh_nh	A criança abraçou o filho com muito carinho com a voz bem tranquila e firme e guardou tudo na gaveta.
+313	E0234	digrafos_ch_lh_nh	A professora cozinhou milho verde para a família.
+314	E2677	ditongos	O Daniel fez uma viagem longa para a capital.
+315	E2736	ditongos	A cozinheira guardou o meu recado na gaveta.
+316	E1768	h_mudo_inicial	O meu avô falou da humanidade com esperança sincera no silêncio da noite tranquila.
+317	E2457	d_medial	A cozinheira fez o pedido com educação e paciência para não esquecer de nada depois.
+318	E0707	ditongos	O Pedro ligou para a mãe no fim da tarde para não esquecer de nada depois.
+319	E2667	gu_qu	Depois do almoço, o João frequentou a biblioteca toda semana.
+320	E2537	vogais_abertas_fechadas	O amigo da família consultou o médico da cidade vizinha; depois, preparou um chá bem quente.
+321	E1866	x_c_ss_rr	O estudante deu um sorriso largo para a mãe e chamou a família para perto.
+322	E1058	acessibilidade_leitor_tela	O leitor de tela anunciou: lista com dez itens.
+323	E0597	finais_m_s_r_l	O rapaz sentiu amor verdadeiro pela família.
+324	E2581	d_final_silaba	O estudante adquiriu um rádio novo para a cozinha depois de um dia longo.
+325	E0890	silabas_isoladas	Repita comigo, sílaba por sílaba: dra, dre, dri, dro e dru.
+326	E2885	d_final_silaba	Logo cedo, a professora enfrentou a adversidade com muita coragem com um sorriso tranquilo no rosto.
+327	E2504	silabas_complexas_cvc	A Ana bebeu água da fonte limpa da serra, mas depois olhou para a janela.
+328	E0917	silabas_isoladas	Repita comigo, sílaba por sílaba: gra, gre, gri, gro e gru.
+329	E1345	leitura_longa	Naquela manhã de sábado, quando o sol ainda estava baixo e o cheiro de café tomava a cozinha inteira, o Pedro chamou alguém para ajudar na mudança enquanto o café esfriava na mesa e a conversa seguia tranquila entre risadas e lembranças antigas.
+330	E1078	soletracao_letras	A letra gê é a sétima letra do alfabeto.
+331	E0244	silabas_isoladas	Repita comigo, sílaba por sílaba: qua, que, qui, quo e quu.
+332	E2058	pontuacao_variada	Parabéns pelo trabalho bem feito, João!
+333	E0889	silabas_complexas_cvc	A moça acendeu a luz do quarto escuro e acendeu a luz da sala.
+334	E2384	silabas_isoladas	Juntando di, nhei e ro, formamos a palavra dinheiro.
+335	E1126	numeros_datas_horas	Acordou às dez e meia da tarde com o barulho da rua.
+336	E0979	gu_qu	O Fábio perguntou quem tinha chegado mais cedo logo depois do café da manhã.
+337	E1270	ditongos	A cozinheira foi dois dias seguidos para a feira logo depois do café da manhã.
+338	E2059	gu_qu	O Fábio ficou tranquilo durante a prova inteira; depois, ficou em silêncio por um instante.
+339	E1077	d_medial	O João conheceu o marido da vizinha nova no fim da tarde.
+340	E2242	d_inicial	A professora marcou a data no calendário da cozinha antes que a chuva começasse.
+341	E0396	acessibilidade_leitor_tela	O leitor de tela anunciou: cabeçalho, capítulo primeiro.
+342	E1951	silabas_complexas_cvc	O Guilherme sentiu o vento frio no rosto no silêncio da noite tranquila e guardou tudo na gaveta.
+343	E0506	encontros_consonantais	A Maria pagou o preço justo na feira depois de respirar fundo algumas vezes.
+344	E0041	numeros_datas_horas	Comprei 25 laranjas e 27 bananas na feira livre.
+345	E2156	pontuacao_variada	Ele guardou tudo na mochila: feijão, arroz e frutas.
+346	E2361	cotidiano	A enfermeira ouviu o rádio durante o café da manhã sem pressa nenhuma naquele momento.
+347	E1091	d_palatalizacao	O meu avô manteve a disciplina durante o treino todo sem pressa nenhuma naquele momento e ligou para um amigo antigo.
+348	E0443	x_c_ss_rr	A Beatriz correu atrás do cachorro fujão logo depois do café da manhã.
+349	E0190	d_medial	A vizinha da esquina participou da atividade na escola do bairro com cuidado para não errar nada.
+350	E0491	leitura_longa	Na tarde quente de domingo, com as crianças brincando no quintal e a avó contando histórias antigas, o jardineiro aprendeu a lição com muita atenção enquanto o café esfriava na mesa e a conversa seguia tranquila entre risadas e lembranças antigas.
+351	E0552	vogais_abertas_fechadas	O Daniel amarrou o cipó firme na cerca durante o passeio pelo bairro inteiro.
+352	E0662	acessibilidade_leitor_tela	Com o NVDA aberto, pressione a seta para baixo para voltar para a tela inicial.
+353	E2719	d_medial	Ele preparou a comida com tempero caseiro para não esquecer de nada depois.
+354	E1921	d_final_silaba	Depois do almoço, a Beatriz passou na admissão do curso técnico.
+355	E1827	soletracao_letras	A sigla INSS se lê letra por letra: i, ene, esse e esse.
+356	E2118	soletracao_letras	A palavra comunidade se soletra assim: cê, ó, eme, u, ene, i, dê, a, dê e é.
+357	E0247	d_palatalizacao	O carteiro contou o dinheiro da feira com calma.
+358	E1226	h_mudo_inicial	A cozinheira honrou o compromisso assumido com a turma com calma e muita atenção.
+359	E1696	leitura_longa	Logo depois do café da manhã, quando a casa acordava devagar e o rádio tocava baixinho na cozinha, a vizinha da esquina passou a temporada na casa da praia com a voz bem tranquila, palavra por palavra, sem pressa nenhuma de terminar a leitura.
+360	E0226	d_medial	O meu avô sentiu o sentido da palavra na leitura; depois, anotou tudo no caderno.
+361	E0655	acessibilidade_leitor_tela	Nas configurações de acessibilidade, ajuste a velocidade da voz e ouça o resultado com atenção.
+362	E2646	silabas_isoladas	As sílabas terminadas em esse são as, es, is, os e us, treinadas devagar e com clareza.
+363	E1548	digrafos_ch_lh_nh	A Helena achou a carteira perdida no chão antes de sair de casa.
+364	E1428	d_final_silaba	A estudante admoestou o aluno com firmeza e respeito depois de um dia longo e continuou a conversa.
+365	E2618	h_mudo_inicial	A moça admirou o herói da história contada; depois, ficou em silêncio por um instante.
+366	E0523	vogais_nasais	A professora olhou a nuvem branca no céu azul, mas depois olhou o céu por alguns minutos.
+367	E2858	pontuacao_variada	A palavra certa era... como é mesmo que se diz, Dora?
+368	E1308	cotidiano	O Pedro conversou com a família na varanda sem reclamar de coisa alguma e guardou tudo na gaveta.
+369	E1471	soletracao_letras	Antes da letra é, vem a letra dê no alfabeto.
+370	E2060	vogais_abertas_fechadas	Ela trocou a lâmpada queimada do quarto e fechou a porta com cuidado.
+371	E2363	numeros_datas_horas	O encontro será na quinta-feira, às 13h55.
+372	E2899	d_palatalizacao	O professor foi direto para casa depois da aula, mas depois sentou na cadeira da varanda.
+373	E0205	d_final_silaba	O rapaz admitiu a derrota sem reclamar de nada sem pressa nenhuma naquele momento e fechou a porta com cuidado.
+374	E1016	vogais_abertas_fechadas	O rapaz correu rápido até a esquina da rua, mas depois preparou um chá bem quente.
+375	E2540	ditongos	O meu irmão abraçou o pai com muito carinho.
+376	E1320	d_inicial	Ao acordar, a Helena comeu um doce depois do almoço depois de ouvir a notícia inteira.
+377	E2655	finais_m_s_r_l	Ao acordar, a professora colheu uma flor bonita no jardim.
+378	E2768	digrafos_ch_lh_nh	A Dora tomou banho quente depois do trabalho com calma e muita atenção.
+379	E1237	x_c_ss_rr	A criança aceitou a missão difícil com coragem antes da reunião com a turma e continuou a conversa.
+380	E1942	gu_qu	O rapaz tocou guitarra na festa da família, mas depois agradeceu com um sorriso.
+381	E0105	digrafos_ch_lh_nh	No fim da tarde, a vizinha arrumou a cozinha inteira pela manhã sem reclamar de coisa alguma.
+382	E2314	d_inicial	No meio da tarde, a cozinheira dormiu cedo e descansou bastante.
+383	E0669	d_medial	O Guilherme deu uma gargalhada alta na varanda depois de pensar bastante no assunto e guardou tudo na gaveta.
+384	E0830	digrafos_ch_lh_nh	O meu avô contou o sonho estranho para a irmã, mas depois sorriu com alívio.
+385	E1393	finais_m_s_r_l	A cozinheira escreveu no papel pautado do caderno; depois, guardou tudo na gaveta.
+386	E0121	ditongos	O Rafael contou quatro histórias para as crianças depois de pensar bastante no assunto.
+387	E2305	x_c_ss_rr	Depois da chuva, ele comprou a passagem de ônibus na rodoviária antes de guardar tudo na gaveta.
+388	E1892	silabas_isoladas	Juntando co, zi e nha, formamos a palavra cozinha.
+389	E1533	gu_qu	O Daniel estudou química durante a tarde toda depois de um dia longo.
+390	E1580	d_medial	A Dora preparou a comida com tempero caseiro.
+391	E0894	x_c_ss_rr	Ao voltar da feira, o João usou a enxada nova no roçado no caminho de volta para casa.
+392	E1852	finais_m_s_r_l	A Ana achou fácil resolver o problema simples logo depois do café da manhã e ligou para um amigo antigo.
+393	E1023	d_final_silaba	A Helena achou o gesto admirável e generoso; depois, ficou em silêncio por um instante.
+394	E2543	silabas_complexas_cvc	Antes de sair de casa, a Maria buscou a paz dentro de casa antes de guardar tudo na gaveta.
+395	E0501	silabas_complexas_cvc	O Rafael olhou o sol nascer atrás da serra.
+396	E2052	d_medial	A Ana valorizou a amizade verdadeira dos colegas com a ajuda de um amigo próximo.
+397	E0279	cotidiano	O meu avô preparou o almoço simples da família com cuidado para não errar nada e fechou a porta com cuidado.
+398	E0718	soletracao_letras	A palavra dedo se soletra assim: dê, é, dê e ó.
+399	E2879	pontuacao_variada	O dia estava quente; mesmo assim, Helena saiu para passear.
+400	E1581	pontuacao_variada	Como se escreve a palavra manhã corretamente?
+401	E2207	vogais_nasais	No sábado passado, a minha avó chegou ao fim da leitura longa.
+402	E0858	ditongos	O amigo da família contou quatro histórias para as crianças.
+403	E2073	ditongos	O meu irmão contou quatro histórias para as crianças com cuidado para não errar nada e fechou a porta com cuidado.
+404	E0745	vogais_nasais	O jardineiro teve coragem de falar a verdade; depois, olhou para a janela.
+405	E2063	gu_qu	O jardineiro perguntou quanto custava o livro usado depois de pensar bastante no assunto e fechou a porta com cuidado.
+406	E0851	numeros_datas_horas	Ele leu 268 páginas antes de dormir ontem à noite.
+407	E2503	silabas_isoladas	Repita comigo, sílaba por sílaba: bla, ble, bli, blo e blu.
+408	E0040	finais_m_s_r_l	Ao acordar, o Pedro aprendeu inglês com muita paciência.
+409	E2770	h_mudo_inicial	Ao voltar da feira, o meu irmão reservou um hotel perto da praia com cuidado para não errar nada.
+410	E2458	x_c_ss_rr	Ele anotou o endereço completo no caderno com calma e muita atenção.
+411	E1986	leitura_longa	Na tarde quente de domingo, com as crianças brincando no quintal e a avó contando histórias antigas, o João comeu pão quente com manteiga antes que a chuva forte começasse e obrigasse todo mundo a correr para dentro de casa.
+412	E0615	soletracao_letras	Repita comigo, letra por letra: cê, é, ele, u, ele, a e erre, formando a palavra celular.
+413	E1265	vogais_nasais	Antes de sair de casa, o professor chegou ao fim da leitura longa.
+414	E1882	d_palatalizacao	Ela mediu a distância até a praça sem pressa nenhuma naquele momento.
+415	E1288	cotidiano	Durante o passeio, o meu avô conversou com a família na varanda com a ajuda de um amigo próximo.
+416	E2192	finais_m_s_r_l	Depois do almoço, a enfermeira sentiu o calor forte do meio-dia sem pressa nenhuma naquele momento.
+417	E0648	encontros_consonantais	O vizinho regou a planta verde da varanda antes de guardar tudo na gaveta e preparou um chá bem quente.
+418	E2097	h_mudo_inicial	O rapaz fez uma homenagem bonita para a mãe e chamou a família para perto.
+419	E0877	h_mudo_inicial	A Maria manteve o bom humor durante o dia.
+420	E1685	silabas_isoladas	Repita comigo, sílaba por sílaba: ra, re, ri, ro e ru.
+421	E0970	encontros_consonantais	O estudante dobrou a blusa limpa com cuidado antes da reunião com a turma e tomou um gole de café.
+422	E1437	finais_m_s_r_l	A Ana estendeu a roupa no varal do quintal no fim da tarde e anotou tudo no caderno.
+423	E1568	acessibilidade_leitor_tela	Deslize o dedo para a direita para ouvir o botão de voltar.
+424	E1547	encontros_consonantais	No meio da tarde, a vizinha desenhou um dragão verde no caderno.
+425	E1415	x_c_ss_rr	O Pedro escolheu a profissão com muito cuidado, mas depois sorriu com alívio.
+426	E1507	vogais_nasais	No caminho de volta, o meu irmão sentiu o coração bater bem forte para não esquecer de nada depois.
+427	E2020	d_inicial	Hoje de manhã, o João desligou o rádio antes de dormir depois de ouvir a notícia inteira.
+428	E2292	digrafos_ch_lh_nh	A cozinheira acordou cedo na manhã de domingo com cuidado para não errar nada.
+429	E1525	digrafos_ch_lh_nh	O Guilherme abraçou o filho com muito carinho no silêncio da noite tranquila.
+430	E2645	finais_m_s_r_l	O Rafael sentiu amor verdadeiro pela família, mas depois continuou a conversa.
+431	E0824	numeros_datas_horas	Ela pagou R$ 161,16 pelo livro de histórias antigas.
+432	E1972	soletracao_letras	A letra vê aparece na palavra verdade.
+433	E2115	silabas_isoladas	Repita comigo, sílaba por sílaba: da, de, di, do e du.
+434	E2657	d_medial	O amigo da família contou a novidade para a família reunida sem pressa nenhuma naquele momento e anotou tudo no caderno.
+435	E0149	gu_qu	A minha avó perguntou quanto custava o livro usado sem reclamar de coisa alguma.
+436	E2445	soletracao_letras	A palavra computador se soletra assim: cê, ó, eme, pê, u, tê, a, dê, ó e erre.
+437	E2989	d_final_silaba	O Fábio admirou a paisagem do alto da serra enquanto o café esfriava na mesa.
+438	E1310	finais_m_s_r_l	Quando cheguei em casa, o Rafael guardou os livros novos na estante no caminho de volta para casa.
+439	E2912	acessibilidade_leitor_tela	Deslize o dedo para a direita para abrir o aplicativo de notas.
+440	E1084	vogais_nasais	O estudante acordou cedo na manhã de sábado para não esquecer de nada depois.
+441	E1130	gu_qu	A vizinha esperou na esquina movimentada da avenida depois de pensar bastante no assunto e sorriu com alívio.
+442	E2619	ditongos	O meu irmão admirou o herói da história contada e respirou fundo.
+443	E2011	d_medial	A vizinha escutou com o ouvido bem atento com cuidado para não errar nada.
+444	E2788	x_c_ss_rr	O estudante abraçou a criança com muito carinho com a ajuda de um amigo próximo e tomou um gole de café.
+445	E2626	h_mudo_inicial	O vizinho olhou o horizonte no fim da tarde.
+446	E2356	d_palatalizacao	A Beatriz evitou a discussão na mesa do almoço perto da janela da sala.
+447	E2854	encontros_consonantais	Ao acordar, a minha irmã aplaudiu a apresentação com entusiasmo no silêncio da noite tranquila.
+448	E1708	digrafos_ch_lh_nh	Ao voltar da feira, o rapaz sentiu o cheiro do café passado.
+449	E0178	d_inicial	A vizinha da esquina apontou para o dedo machucado com vontade de continuar aprendendo sempre.
+450	E2401	finais_m_s_r_l	A minha irmã olhou o sol nascer atrás da serra.
+451	E1640	x_c_ss_rr	O vizinho arrumou o quarto inteiro pela manhã com calma e muita atenção.
+452	E0118	silabas_complexas_cvc	A moça mergulhou no fundo do rio raso.
+453	E1205	encontros_consonantais	A criança girava o globo antigo da escola sem fazer barulho nenhum.
+454	E1989	ditongos	A Helena contou quatro histórias para as crianças.
+455	E1520	vogais_abertas_fechadas	O Daniel consultou o médico da cidade vizinha durante o passeio pelo bairro inteiro.
+456	E0110	numeros_datas_horas	O preço subiu de R$ 557,51 para R$ 4.525,08 em um mês.
+457	E2119	silabas_isoladas	Ela leu as sílabas va, ve, vi, vo e vu devagar, uma de cada vez, em voz alta.
+458	E2634	numeros_datas_horas	O preço subiu de R$ 531,67 para R$ 3.395,44 em um mês.
+459	E1337	d_inicial	A minha irmã desejou boa sorte para todos durante o passeio pelo bairro inteiro e olhou para a janela.
+460	E2084	vogais_abertas_fechadas	A Maria consultou o médico da cidade vizinha.
+461	E0336	leitura_longa	No caminho de volta da feira, com a sacola cheia de frutas e o coração tranquilo depois da conversa, a Dora acordou cedo e preparou o café enquanto o café esfriava na mesa e a conversa seguia tranquila entre risadas e lembranças antigas.
+462	E0550	acessibilidade_leitor_tela	Nas configurações de acessibilidade, teste a leitura de emojis e ouça o resultado com atenção.
+463	E2996	d_palatalizacao	O jardineiro disse bom dia para todos na sala antes de guardar tudo na gaveta.
+464	E0578	soletracao_letras	Para escrever verdade, usamos as letras vê, é, erre, dê, a, dê e é.
+465	E2383	vogais_abertas_fechadas	O meu irmão pegou o ônibus lotado da manhã sem fazer barulho nenhum.
+466	E1459	x_c_ss_rr	O motorista escolheu a profissão com muito cuidado, mas depois guardou tudo na gaveta.
+467	E0574	leitura_longa	Logo depois do café da manhã, quando a casa acordava devagar e o rádio tocava baixinho na cozinha, a estudante fechou as janelas antes da chuva forte antes que a chuva forte começasse e obrigasse todo mundo a correr para dentro de casa.
+468	E1053	h_mudo_inicial	Durante o passeio, a Dora viu um hipopótamo no zoológico da capital.
+469	E1493	h_mudo_inicial	O motorista mostrou habilidade para consertar o rádio e respirou fundo.
+470	E2718	vogais_nasais	A estudante trouxe também o caderno de desenho durante o passeio pelo bairro inteiro e agradeceu com um sorriso.
+471	E0084	finais_m_s_r_l	Antes da reunião, a vizinha abraçou os pais com muito carinho depois de respirar fundo algumas vezes.
+472	E0044	d_inicial	O motorista desligou o rádio antes de dormir antes de guardar tudo na gaveta.
+473	E0972	digrafos_ch_lh_nh	A criança abraçou o filho com muito carinho; depois, olhou para a janela.
+474	E0238	numeros_datas_horas	A consulta foi remarcada para 13 de junho de 2026, às 11h15.
+475	E1244	cotidiano	O Fábio comprou pão quente na padaria da esquina sem fazer barulho nenhum e continuou a conversa.
+476	E2257	silabas_complexas_cvc	Antes da reunião, a cozinheira bebeu água da fonte limpa da serra.
+477	E2807	silabas_complexas_cvc	A minha irmã fechou a porta da frente com cuidado.
+478	E0183	h_mudo_inicial	Ela fez uma homenagem bonita para a mãe antes que a chuva começasse.
+479	E1017	d_palatalizacao	A vizinha machucou o dedo jogando bola no quintal com as mãos tremendo um pouco e respirou fundo.
