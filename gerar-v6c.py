@@ -2,6 +2,8 @@
 # frases com pontuacao alegre de locutora. Amostras apenas.
 import gc,json,os,re,time,unicodedata
 import numpy as np, soundfile as sf, torch
+if not hasattr(torch.jit,"script"):
+    torch.jit.script=lambda f=None,**k:(f if f else (lambda g:g))
 torch.set_num_threads(4); torch.set_num_interop_threads(1)
 REF_TEXT=("Good morning. Today is a beautiful day, and I am very happy "
           "to be here talking with you.")
