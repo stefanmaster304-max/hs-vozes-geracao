@@ -1,0 +1,43 @@
+name: Gerar vozes v5 futuras distintas firmes
+on:
+  workflow_dispatch:
+    inputs:
+      seed_offset:
+        description: "Offset de seed para regerar"
+        default: "0"
+      candidatas:
+        description: "Lista JSON de candidatas"
+        default: '["candidata1","candidata2","candidata3"]'
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        candidata: ${{ fromJSON(inputs.candidatas) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias CPU
+        run: |
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install voxcpm==2.0.3 soundfile scipy faster-whisper "huggingface_hub>=0.30"
+          pip install "qwen-tts==0.1.1"
+      - name: Baixar modelos
+        run: |
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('openbmb/VoxCPM2', local_dir='VoxCPM2')"
+          python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign', local_dir='Qwen3-TTS-12Hz-1.7B-VoiceDesign')"
+      - name: Gerar referencia + clipes pt-BR
+        env:
+          SEED_OFFSET: ${{ inputs.seed_offset }}
+          ONLY: ${{ matrix.candidata }}
+        run: python gerar-v5.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vozes-v5-${{ matrix.candidata }}
+          path: saida/
+          if-no-files-found: ignore
