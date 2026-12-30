@@ -52,7 +52,7 @@ for r in sel:
         continue
     t0 = time.time(); ok = False; cortado = None; corte_s = 0.0
     for tentativa in range(2):
-        torch.manual_seed(20261230 + int(r["ordem"]) + tentativa * 100000)
+        torch.manual_seed(20261230 + int(os.environ.get("SEED_OFFSET","0")) + int(r["ordem"]) + tentativa * 100000)
         wav = model.generate(text=ISCA + r["texto"],
                              prompt_wav_path="referencia.wav",
                              prompt_text=REF_TEXT,
