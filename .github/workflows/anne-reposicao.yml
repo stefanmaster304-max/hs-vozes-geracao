@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        inicio: [480, 490, 500, 510, 520, 530]
+        inicio: [540, 550, 560, 570, 580, 590]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
