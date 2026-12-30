@@ -25,6 +25,9 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: flac e zip por artefato
         run: |
+          set -x
+          which ffmpeg zip || sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip
+          find artefatos -maxdepth 2 | head -n 50
           mkdir -p "${{ inputs.destino }}"
           for d in artefatos/*/; do
             nome=$(basename "$d")
