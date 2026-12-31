@@ -5,6 +5,9 @@ on:
       seed_offset:
         description: "Offset de seed para regerar"
         default: "0"
+      clipes_curtos:
+        description: "1 = clipes curtos por frase"
+        default: "0"
       opcoes:
         description: "Lista JSON de opcoes"
         default: '["opcao1","opcao2","opcao3","opcao4"]'
@@ -50,6 +53,7 @@ jobs:
         env:
           SEED_OFFSET: ${{ inputs.seed_offset }}
           ONLY: ${{ matrix.opcao }}
+          CLIPES_CURTOS: ${{ inputs.clipes_curtos }}
         run: python gerar-candidatas-novas.py
       - if: always()
         uses: actions/upload-artifact@v4
