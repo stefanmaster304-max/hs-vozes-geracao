@@ -27,6 +27,18 @@ CLIPES = {
                "duzentos e cinquenta reais e noventa centavos! "
                "Que notícia maravilhosa, Jardel!"),
 }
+if os.environ.get("CLIPES_CURTOS") == "1":
+    CLIPES = {
+        "parte1": ("{anuncio} Configurações, mensagens, três não lidas, "
+                   "não é brincadeira, não."),
+        "parte2": ("O carro vermelho correu pela estrada de terra, com o "
+                   "cachorro atrás, até a porteira da fazenda."),
+        "parte3": ("Quando a noite caiu sobre a cidade inteira, ela guardou "
+                   "os livros, fechou as janelas e ouviu, ao longe, o sino "
+                   "da igreja chamando para a missa de domingo."),
+        "parte4": ("São mil duzentos e cinquenta reais e noventa centavos! "
+                   "Que notícia maravilhosa, Jardel!"),
+    }
 VOZES = {
     "opcao1": {
         "anuncio": "Opção um.",
@@ -124,7 +136,7 @@ for nome, v in VOZES.items():
         wav = model.generate(text=texto, prompt_wav_path=ref,
                              prompt_text=REF_TEXT, reference_wav_path=ref,
                              cfg_value=2.0, inference_timesteps=24,
-                             retry_badcase=False)
+                             retry_badcase=False, max_len=700)
         wav = np.asarray(wav, dtype=np.float32).reshape(-1)
         sf.write(out, wav, sr, subtype="PCM_16")
         meta[out] = {"texto": texto, "seed_voxcpm": v["seed_vox"] + i * 1000 + OFFSET,
