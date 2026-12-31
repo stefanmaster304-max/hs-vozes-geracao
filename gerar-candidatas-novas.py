@@ -31,10 +31,10 @@ VOZES = {
     "opcao1": {
         "anuncio": "Opção um.",
         "seed_design": 20263101, "seed_vox": 20263201,
-        "personagem": "locutora calorosa e ressonante, cerca de 40 anos",
-        "descricao": ("A Brazilian woman of forty with a warm, resonant, "
+        "personagem": "locutora calorosa e ressonante, cerca de 42 anos",
+        "descricao": ("A Brazilian woman of forty-two with a warm, resonant, low-pitched contralto "
                       "rounded announcer voice. Mature adult timbre, "
-                      "medium-low pitch for a woman, rich smooth chest "
+                      "low pitch for a woman around one hundred and seventy hertz, rich smooth chest "
                       "resonance, firm and well-projected, full voice, "
                       "never breathy or whispery. Cheerful smiling tone, "
                       "flowing confident rhythm, clear diction, like a "
@@ -43,10 +43,10 @@ VOZES = {
     "opcao2": {
         "anuncio": "Opção dois.",
         "seed_design": 20263102, "seed_vox": 20263202,
-        "personagem": "apresentadora brilhante e energetica, cerca de 31 anos",
-        "descricao": ("A Brazilian woman of thirty-one with a bright, "
-                      "energetic presenter voice. Clearly adult timbre, "
-                      "medium pitch for a woman, never high or childlike, "
+        "personagem": "apresentadora brilhante e energetica, cerca de 33 anos",
+        "descricao": ("A Brazilian woman of thirty-three with a bright, "
+                      "energetic presenter voice. Clearly adult mature timbre, "
+                      "medium-low pitch for a woman around one hundred and ninety hertz, never high, never shrill, never childlike, "
                       "sunny sparkling clarity with firm projection, full "
                       "voice, never breathy or whispery. Lively cheerful "
                       "rhythm, crisp articulation, enthusiastic and smiling "
@@ -55,10 +55,10 @@ VOZES = {
     "opcao3": {
         "anuncio": "Opção três.",
         "seed_design": 20263103, "seed_vox": 20263203,
-        "personagem": "voz profunda, firme e polida, cerca de 46 anos",
-        "descricao": ("A Brazilian woman of forty-six with a deep, firm, "
-                      "polished voice. Mature adult timbre, low pitch for "
-                      "a woman, smooth velvety strength without any "
+        "personagem": "voz profunda, firme e polida, cerca de 48 anos",
+        "descricao": ("A Brazilian woman of forty-eight with a deep, firm, very low-pitched contralto "
+                      "polished voice. Mature adult timbre, very low pitch for "
+                      "a woman around one hundred and fifty hertz, smooth velvety strength without any "
                       "huskiness, strong clear projection, full voice, "
                       "never breathy or whispery. Confident and cheerful, "
                       "warm authority, steady brisk rhythm, precise "
@@ -68,10 +68,10 @@ VOZES = {
     "opcao4": {
         "anuncio": "Opção quatro.",
         "seed_design": 20263104, "seed_vox": 20263204,
-        "personagem": "voz suave e alegre, cerca de 35 anos",
-        "descricao": ("A Brazilian woman of thirty-five with a soft, "
-                      "cheerful, friendly voice. Adult timbre, medium "
-                      "pitch for a woman, gentle rounded velvety tone "
+        "personagem": "voz suave e alegre, cerca de 36 anos",
+        "descricao": ("A Brazilian woman of thirty-six with a soft, "
+                      "cheerful, friendly voice. Adult mature timbre, medium-low "
+                      "pitch for a woman around one hundred and eighty hertz, never high or childlike, gentle rounded velvety tone "
                       "that is still firm, clear and well-projected, full "
                       "voice, never breathy or whispery. Warm smiling "
                       "delivery, relaxed happy rhythm, clear diction, "
