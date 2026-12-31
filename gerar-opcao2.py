@@ -55,10 +55,10 @@ VOZES = {
     "opcao2": {
         "anuncio": "Opção dois.",
         "seed_design": 20263102, "seed_vox": 20263202,
-        "personagem": "apresentadora energetica grave, cerca de 38 anos",
-        "descricao": ("A Brazilian woman of thirty-eight with a deep, energetic, warm presenter voice. "
+        "personagem": "apresentadora energetica grave, cerca de 45 anos",
+        "descricao": ("A Brazilian woman of forty-five with a very deep, energetic, warm presenter voice. "
                       "Mature adult contralto timbre, low pitch for a woman around one hundred and "
-                      "seventy hertz, clearly deep and grounded, never high, never shrill, never "
+                      "fifty hertz, clearly deep and grounded, never high, never shrill, never "
                       "childlike, never squeaky. Sunny cheerful smile in the voice, firm strong "
                       "projection, full chest voice, never breathy or whispery. Lively steady rhythm, "
                       "crisp clear diction, like an experienced radio host who speaks with joy, "
