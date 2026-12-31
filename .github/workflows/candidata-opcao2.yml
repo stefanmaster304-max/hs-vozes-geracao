@@ -1,0 +1,64 @@
+name: candidata-opcao2-20261231
+on:
+  workflow_dispatch:
+    inputs:
+      seed_offset:
+        description: "Offset de seed para regerar"
+        default: "0"
+      clipes_curtos:
+        description: "1 = clipes curtos por frase"
+        default: "0"
+      opcoes:
+        description: "Lista JSON de opcoes"
+        default: '["opcao1","opcao2","opcao3","opcao4"]'
+permissions:
+  contents: read
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        opcao: ${{ fromJSON(inputs.opcoes) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: swap e limpeza
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          sudo fallocate -l 6G /swapfile2 && sudo chmod 600 /swapfile2 && sudo mkswap /swapfile2 && sudo swapon /swapfile2
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            VoxCPM2
+          key: julie-voxcpm2-v1
+      - uses: actions/cache@v4
+        with:
+          path: Qwen3-TTS-12Hz-1.7B-VoiceDesign
+          key: qwen-voicedesign-v1
+      - name: Instalar dependencias CPU
+        run: |
+          pip install torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install voxcpm==2.0.3 soundfile scipy faster-whisper "huggingface_hub>=0.30"
+          pip install "qwen-tts==0.1.1"
+      - name: Baixar modelos
+        run: |
+          test -f VoxCPM2/config.json || python -c "from huggingface_hub import snapshot_download; snapshot_download('openbmb/VoxCPM2', local_dir='VoxCPM2')"
+          test -f Qwen3-TTS-12Hz-1.7B-VoiceDesign/config.json || python -c "from huggingface_hub import snapshot_download; snapshot_download('Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign', local_dir='Qwen3-TTS-12Hz-1.7B-VoiceDesign')"
+      - name: Gerar referencia + clipes pt-BR
+        env:
+          SEED_OFFSET: ${{ inputs.seed_offset }}
+          ONLY: ${{ matrix.opcao }}
+          CLIPES_CURTOS: ${{ inputs.clipes_curtos }}
+        run: python gerar-opcao2.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidatas-novas-${{ matrix.opcao }}
+          path: saida/
+          if-no-files-found: ignore
+          retention-days: 7
