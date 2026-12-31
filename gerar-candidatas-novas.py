@@ -43,14 +43,15 @@ VOZES = {
     "opcao2": {
         "anuncio": "Opção dois.",
         "seed_design": 20263102, "seed_vox": 20263202,
-        "personagem": "apresentadora brilhante e energetica, cerca de 33 anos",
-        "descricao": ("A Brazilian woman of thirty-three with a bright, "
-                      "energetic presenter voice. Clearly adult mature timbre, "
-                      "medium-low pitch for a woman around one hundred and ninety hertz, never high, never shrill, never childlike, "
-                      "sunny sparkling clarity with firm projection, full "
-                      "voice, never breathy or whispery. Lively cheerful "
-                      "rhythm, crisp articulation, enthusiastic and smiling "
-                      "like a morning television host."),
+        "personagem": "apresentadora energetica e calorosa, cerca de 34 anos",
+        "descricao": ("A Brazilian woman of thirty-four with an energetic, "
+                      "warm, clear presenter voice. Mature adult timbre, "
+                      "medium pitch for a woman around two hundred hertz, "
+                      "never high, never shrill, never childlike. Sunny "
+                      "cheerful smile in the voice, firm projection, full "
+                      "voice, never breathy or whispery. Lively but steady "
+                      "rhythm, crisp clear diction, like a friendly radio "
+                      "host who speaks with joy and confidence."),
     },
     "opcao3": {
         "anuncio": "Opção três.",
@@ -122,7 +123,8 @@ for nome, v in VOZES.items():
         t0 = time.time()
         wav = model.generate(text=texto, prompt_wav_path=ref,
                              prompt_text=REF_TEXT, reference_wav_path=ref,
-                             cfg_value=2.0, inference_timesteps=24)
+                             cfg_value=2.0, inference_timesteps=24,
+                             retry_badcase=False)
         wav = np.asarray(wav, dtype=np.float32).reshape(-1)
         sf.write(out, wav, sr, subtype="PCM_16")
         meta[out] = {"texto": texto, "seed_voxcpm": v["seed_vox"] + i * 1000 + OFFSET,
