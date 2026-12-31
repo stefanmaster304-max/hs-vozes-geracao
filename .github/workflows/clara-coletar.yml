@@ -1,0 +1,49 @@
+name: clara-coletar
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        required: true
+      pattern:
+        required: true
+      destino:
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          pattern: ${{ inputs.pattern }}
+          path: artefatos
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: flac e zip por artefato
+        run: |
+          set -x
+          which ffmpeg zip || sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip
+          find artefatos -maxdepth 2 | head -n 50
+          mkdir -p "${{ inputs.destino }}"
+          for d in artefatos/*/; do
+            nome=$(basename "$d")
+            mkdir -p "pacote-$nome"
+            for w in "$d"*.wav; do
+              ffmpeg -v error -y -i "$w" -c:a flac "pacote-$nome/$(basename "${w%.wav}").flac"
+            done
+            cp "$d"meta.json "pacote-$nome/meta.json" 2>/dev/null || true
+            (cd "pacote-$nome" && zip -q -r "../${{ inputs.destino }}/$nome.zip" .)
+            echo "$nome $(stat -c%s "${{ inputs.destino }}/$nome.zip")"
+          done
+          ls -lh "${{ inputs.destino }}"
+      - name: commit
+        run: |
+          git config user.name "Ana"
+          git config user.email "ana@local"
+          git add "${{ inputs.destino }}"
+          git commit -m "clara corpus coletado ${{ inputs.destino }}" || echo "nada novo"
+          git push
