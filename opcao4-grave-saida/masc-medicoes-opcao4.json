@@ -1,0 +1,17 @@
+{
+ "opcao4": {
+  "personagem": "narrador jovem grave estilo TikTok, cerca de 25 anos",
+  "descricao": "A Brazilian man of twenty-five with a very deep, resonant young TikTok narrator voice. Clearly masculine young adult bass-baritone timbre, low pitch around one hundred hertz, rich chest resonance and close-microphone warmth, deep and powerful but youthful and energetic, never old, never elderly, never husky or smoky. Firm, cheerful and confident, full voice, never breathy or whispery, never high, shrill, feminine or childlike. Steady engaging narrator rhythm, crisp clear diction, like a popular young Brazilian social-media storyteller speaking close to the microphone with a smile.",
+  "texto": "Opção quatro. Configurações, mensagens, três não lidas, não é brincadeira, não. O carro vermelho correu pela estrada de terra, com o cachorro atrás, até a porteira da fazenda. Quando a noite caiu sobre a cidade inteira, ela guardou os livros, fechou as janelas e ouviu, ao longe, o sino da igreja chamando para a missa de domingo. São mil duzentos e cinquenta reais e noventa centavos! Que notícia maravilhosa, Jardel!",
+  "duracao_s": 35.84,
+  "f0_mediano_hz": 179.4,
+  "f0_iqr_semitons": 7.71,
+  "hnr_db": 4.51,
+  "pico": 0.9871,
+  "rms_db": -20.17,
+  "onset_parte1_ms": 735.0,
+  "onset_parte2_ms": 840.0,
+  "cer": 0.0923,
+  "asr": "Opção 4.  Configurações, mensagens, três não-lidas, não é brincadeira, não.  O cara o vermelho correu pela estrada de Terra, com o cachorro atrás, até a porteira da  fazenda.  Quando a noite caiu sob a cidade inteira, ela guardou os livros, fechou as janelas, e ouviu  ao longe o sino da igreja chamando para a missa de domingo.  São mil 250 reais e 90 centavos, que notícia maravilhosa, Jardel."
+ }
+}
