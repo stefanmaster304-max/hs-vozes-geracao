@@ -11,14 +11,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          name: opcao4-grave-opcao4
-          path: opcao4-grave-saida
-          run-id: 53089224450
+          pattern: opcao4-grave-*
+          path: opcao4-grave-saida2
+          run-id: 53094441650
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Commitar saida
         run: |
           git config user.name "hs-vozes-geracao"
           git config user.email "actions@github.com"
-          git add opcao4-grave-saida
-          git commit -m "opcao4 grave saida" || echo "nada novo"
+          git add opcao4-grave-saida2
+          git commit -m "opcao4 grave variantes saida" || echo "nada novo"
           git push
