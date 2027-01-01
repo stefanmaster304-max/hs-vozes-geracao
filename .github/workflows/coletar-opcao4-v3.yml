@@ -1,0 +1,39 @@
+name: coletar-opcao4-grave-v3
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: opcao4-grave-*
+          path: opcao4-grave-saida3
+          run-id: 53094441650
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commitar saida
+        run: |
+          set -e
+          ls -R opcao4-grave-saida3
+          git config user.name "hs-vozes-geracao"
+          git config user.email "actions@github.com"
+          git add opcao4-grave-saida3
+          if git diff --cached --quiet; then
+            echo "nada novo"
+            exit 0
+          fi
+          git commit -m "opcao4 grave variantes saida3"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "push tentativa $i falhou; aguardando"
+            sleep 15
+          done
+          exit 1
