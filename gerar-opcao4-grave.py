@@ -80,7 +80,7 @@ VOZES = {
                       "energetic, never old, never elderly, never husky or smoky. Firm, cheerful and confident, "
                       "full voice, never breathy or whispery, never high, shrill, feminine or childlike. "
                       "Steady engaging narrator rhythm, crisp clear diction, like a popular young Brazilian "
-                      "social-media storyteller speaking close to the microphone with a smile")),
+                      "social-media storyteller speaking close to the microphone with a smile."),
     },
 }
 OFFSET = int(os.environ.get("SEED_OFFSET", "0"))
