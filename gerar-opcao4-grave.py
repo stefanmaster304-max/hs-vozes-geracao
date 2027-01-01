@@ -75,7 +75,7 @@ VOZES = {
         "seed_design": 20264304, "seed_vox": 20264404,
         "personagem": "narrador jovem grave estilo TikTok, cerca de 25 anos",
         "descricao": ("A Brazilian man of twenty-five with a very deep, resonant young TikTok narrator voice. "
-                      "Clearly masculine young adult bass-baritone timbre, low pitch around one hundred hertz, "
+                      "Clearly masculine young adult bass-baritone timbre, extremely low bass pitch around eighty-five hertz, the deepest voice in the room, "
                       "rich chest resonance and close-microphone warmth, deep and powerful but youthful and "
                       "energetic, never old, never elderly, never husky or smoky. Firm, cheerful and confident, "
                       "full voice, never breathy or whispery, never high, shrill, feminine or childlike. "
@@ -83,6 +83,22 @@ VOZES = {
                       "social-media storyteller speaking close to the microphone with a smile."),
     },
 }
+
+VOZES["opcao5"] = dict(VOZES["opcao4"], seed_design=20265305, seed_vox=20265405,
+    descricao=("A young Brazilian man of twenty-five with an extremely deep bass narrator voice, like a viral "
+               "TikTok storyteller. Very low pitch around eighty hertz, huge chest resonance, dark warm "
+               "masculine timbre, youthful energy and smile, never old or elderly, never feminine or high. "
+               "Firm cheerful confident delivery, full voice close to the microphone, crisp clear diction."))
+VOZES["opcao6"] = dict(VOZES["opcao4"], seed_design=20266306, seed_vox=20266406,
+    descricao=("Deep young male Brazilian voice, twenty-six years old, bass-baritone TikTok narrator. "
+               "Pitch near ninety hertz, resonant and powerful, smooth dark tone, young and lively, "
+               "never elderly, never husky, never high or feminine. Cheerful firm projection, clear diction, "
+               "engaging social-media storytelling rhythm."))
+VOZES["opcao7"] = dict(VOZES["opcao4"], seed_design=20267307, seed_vox=20267407,
+    descricao=("A twenty-four year old Brazilian man with a profoundly deep, warm bass voice for short-video "
+               "narration. Around eighty-five hertz, rich low harmonics, masculine and youthful, energetic "
+               "and smiling, never old, never shrill or feminine. Strong clear full voice, precise diction."))
+
 OFFSET = int(os.environ.get("SEED_OFFSET", "0"))
 ONLY = os.environ.get("ONLY", "")
 os.makedirs("saida", exist_ok=True)
