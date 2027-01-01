@@ -1,0 +1,42 @@
+{
+ "saida/masc-opcao5-referencia.wav": {
+  "personagem": "narrador jovem grave estilo TikTok, cerca de 25 anos",
+  "descricao": "A young Brazilian man of twenty-five with an extremely deep bass narrator voice, like a viral TikTok storyteller. Very low pitch around eighty hertz, huge chest resonance, dark warm masculine timbre, youthful energy and smile, never old or elderly, never feminine or high. Firm cheerful confident delivery, full voice close to the microphone, crisp clear diction.",
+  "seed": 20286305,
+  "duracao_s": 6.88,
+  "tempo_geracao_s": 24.6,
+  "pico": 0.7031
+ },
+ "saida/masc-opcao5-parte1.wav": {
+  "texto": "Opção quatro. Configurações, mensagens, três não lidas, não é brincadeira, não.",
+  "seed_voxcpm": 20286405,
+  "sr": 48000,
+  "duracao_s": 8.0,
+  "tempo_geracao_s": 57.7,
+  "pico": 0.8377
+ },
+ "saida/masc-opcao5-parte2.wav": {
+  "texto": "O carro vermelho correu pela estrada de terra, com o cachorro atrás, até a porteira da fazenda.",
+  "seed_voxcpm": 20287405,
+  "sr": 48000,
+  "duracao_s": 7.36,
+  "tempo_geracao_s": 52.7,
+  "pico": 0.943
+ },
+ "saida/masc-opcao5-parte3.wav": {
+  "texto": "Quando a noite caiu sobre a cidade inteira, ela guardou os livros, fechou as janelas e ouviu, ao longe, o sino da igreja chamando para a missa de domingo.",
+  "seed_voxcpm": 20288405,
+  "sr": 48000,
+  "duracao_s": 12.64,
+  "tempo_geracao_s": 90.1,
+  "pico": 0.8788
+ },
+ "saida/masc-opcao5-parte4.wav": {
+  "texto": "São mil duzentos e cinquenta reais e noventa centavos! Que notícia maravilhosa, Jardel!",
+  "seed_voxcpm": 20289405,
+  "sr": 48000,
+  "duracao_s": 7.84,
+  "tempo_geracao_s": 56.4,
+  "pico": 0.9891
+ }
+}

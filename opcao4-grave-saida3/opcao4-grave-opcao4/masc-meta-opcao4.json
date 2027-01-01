@@ -1,0 +1,42 @@
+{
+ "saida/masc-opcao4-referencia.wav": {
+  "personagem": "narrador jovem grave estilo TikTok, cerca de 25 anos",
+  "descricao": "A Brazilian man of twenty-five with a very deep, resonant young TikTok narrator voice. Clearly masculine young adult bass-baritone timbre, extremely low bass pitch around eighty-five hertz, the deepest voice in the room, rich chest resonance and close-microphone warmth, deep and powerful but youthful and energetic, never old, never elderly, never husky or smoky. Firm, cheerful and confident, full voice, never breathy or whispery, never high, shrill, feminine or childlike. Steady engaging narrator rhythm, crisp clear diction, like a popular young Brazilian social-media storyteller speaking close to the microphone with a smile.",
+  "seed": 20285304,
+  "duracao_s": 6.88,
+  "tempo_geracao_s": 29.2,
+  "pico": 0.6367
+ },
+ "saida/masc-opcao4-parte1.wav": {
+  "texto": "Opção quatro. Configurações, mensagens, três não lidas, não é brincadeira, não.",
+  "seed_voxcpm": 20285404,
+  "sr": 48000,
+  "duracao_s": 8.32,
+  "tempo_geracao_s": 96.8,
+  "pico": 0.647
+ },
+ "saida/masc-opcao4-parte2.wav": {
+  "texto": "O carro vermelho correu pela estrada de terra, com o cachorro atrás, até a porteira da fazenda.",
+  "seed_voxcpm": 20286404,
+  "sr": 48000,
+  "duracao_s": 7.68,
+  "tempo_geracao_s": 91.0,
+  "pico": 0.6818
+ },
+ "saida/masc-opcao4-parte3.wav": {
+  "texto": "Quando a noite caiu sobre a cidade inteira, ela guardou os livros, fechou as janelas e ouviu, ao longe, o sino da igreja chamando para a missa de domingo.",
+  "seed_voxcpm": 20287404,
+  "sr": 48000,
+  "duracao_s": 12.0,
+  "tempo_geracao_s": 139.4,
+  "pico": 0.6759
+ },
+ "saida/masc-opcao4-parte4.wav": {
+  "texto": "São mil duzentos e cinquenta reais e noventa centavos! Que notícia maravilhosa, Jardel!",
+  "seed_voxcpm": 20288404,
+  "sr": 48000,
+  "duracao_s": 7.04,
+  "tempo_geracao_s": 81.8,
+  "pico": 0.6437
+ }
+}
